@@ -1,9 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
+N:BNF Consulting;;;;
 FN:BNF Consulting
-N:;BNF Consulting;;;
 ORG:BNF Consulting
-TEL;TYPE=WORK,VOICE:+33668147915
-EMAIL;TYPE=WORK:contact@bnf-consulting.fr
+TEL;TYPE=CELL,VOICE:+33668147915
+EMAIL;TYPE=WORK,INTERNET:contact@bnf-consulting.fr
 URL:https://www.bnf-consulting.fr/
 END:VCARD
