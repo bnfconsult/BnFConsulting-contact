@@ -12,7 +12,7 @@
 - Assistant IA — 150 €/mois : un assistant IA pour une tâche (devis, relances, réponses clients), réglages et maintenance compris.
 - Accompagnement IA — 430 €/mois (prix de lancement, 500 € ensuite) : diagnostic des tâches et outils, mise en place des assistants IA, formation de l'équipe, point mensuel et relevé du temps gagné.
 - Pack Complet avec FLOW — à partir de 850 €/mois (2 mois de test, puis 1 500 €/mois) : tout l'Accompagnement IA, outil sur mesure (réservation, devis automatiques), visibilité Google et ChatGPT, un tournage photo/vidéo/drone par mois, publicité pilotée.
-- Votre app (nouveau) — application web au nom du commerce, ouverte d'un lien ou d'un QR code sur iPhone et Android, sans rien à télécharger, livrée en trois semaines : Essentiel 1 490 € HT, Signature 2 490 € HT (une seule fois), ou abonnement 149 € HT/mois (12 mois minimum). Entretien après achat : 39 € HT/mois (hébergement, sécurité, mises à jour). Tarifs de lancement.
+- Votre app (nouveau) — « Votre site internet, en mieux » : web app au nom du commerce (le site en devient la page d'accueil), ouverte d'un lien ou d'un QR code, sans rien à télécharger, avec un espace pour modifier textes, photos, offres et événements. Essentiel 1 490 € HT (l'outil, le commerçant fait venir ses clients) ; Signature 2 490 € HT (outil adapté au métier, tableau de bord des demandes, plus 2 mois de réseaux sociaux à 4 publications par semaine et 3 campagnes publicitaires, budget publicitaire en plus) ; abonnement 149 € HT/mois (l'Essentiel sans frais de départ, 12 mois minimum) ; Partenaire de votre croissance 690 € HT/mois (accompagnement marketing après Signature). Maintenance après achat : 39 € HT/mois. Tarifs de lancement.
 - Sur-mesure : sur devis.
 
 ## Clients types
@@ -22,7 +22,7 @@ Propriétés d'exception, châteaux et domaines, hôtels et restaurants, PME et 
 ## Pages principales
 
 - [Accueil](https://www.bnf-consulting.fr/): offres, méthode, tarifs, FAQ
-- [Votre app](https://www.bnf-consulting.fr/app/): application mobile pour restaurants, commerces, lieux et mairies, exemples, méthode en trois semaines, formules
+- [Votre app](https://www.bnf-consulting.fr/app/): web app pour restaurants, commerces, lieux et mairies, exemples, méthode en trois semaines, formules
 - [Étude de cas : Domaine de l'Arche](https://www.bnf-consulting.fr/etudes-de-cas/domaine-de-l-arche.html): lieu de réception à Richebourg (Yvelines), photo, drone, vidéo et site Internet
 - [Étude de cas : Auberge de Layotte](https://www.bnf-consulting.fr/etudes-de-cas/auberge-de-layotte.html)
 - [Châteaux et domaines](https://www.bnf-consulting.fr/domaines/)
