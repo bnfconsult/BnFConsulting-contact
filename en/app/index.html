@@ -82,17 +82,18 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 </div></header>
 
 <style>
-.film{background:#000;color:#fff;min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px 28px}
+.film{overflow:hidden;background:#000;color:#fff;min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px 28px}
 .film video{display:block;height:min(78svh,calc(92vw * 16 / 9));aspect-ratio:9/16;width:auto;max-width:92vw;border-radius:clamp(22px,3vw,34px);background:#000;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.film .fbar{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:14px;color:#a1a1a6}
+.film .fbar{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;color:#a1a1a6;width:100%;max-width:440px;justify-content:center}
 .film .fbar button{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:980px;padding:9px 16px;cursor:pointer;min-height:38px}
 .film .fbar button:hover{background:rgba(255,255,255,.24)}
-.film .prog{width:min(220px,40vw);height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.film .prog{flex:1 1 auto;min-width:48px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+@media(max-width:480px){.film .fbar .lbl{display:none}.film .fbar button{padding:8px 14px}}
 .film .prog i{display:block;height:100%;width:0;background:#fff}
 </style>
 <section class="film" id="film" aria-label="Presentation film of the Your app offer">
 <video id="filmv" src="/public/videos/app/film-app-9x16.mp4" poster="/public/photos/app/film-app-poster.jpg" muted playsinline preload="auto" aria-label="Presentation film of the Your app offer"></video>
-<div class="fbar"><span>The film · 18 s</span><span class="prog"><i id="filmp"></i></span><button type="button" id="films">Skip the film ›</button></div>
+<div class="fbar"><span class="lbl">The film · 18 s</span><span class="prog"><i id="filmp"></i></span><button type="button" id="films">Skip the film ›</button></div>
 </section>
 <script>
 (function(){const v=document.getElementById('filmv'),p=document.getElementById('filmp'),b=document.getElementById('films'),f=document.getElementById('film');let done=false;
