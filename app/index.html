@@ -33,6 +33,7 @@
    LAYOUT: bandes plein écran, une idée par écran, cas alternés image/texte */
 :root{color-scheme:light;--bg:#fff;--alt:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--line:#e3e3e8;--ac:#00A9C2;--acd:#008ea3}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
 .band{padding:clamp(64px,10vw,140px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
@@ -54,6 +55,7 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .logo{font-weight:700;letter-spacing:.2em;font-size:13px;text-decoration:none;color:var(--ink)}
 .nav nav{display:flex;gap:24px;font-size:13px;margin-left:auto;flex-wrap:wrap}.nav nav a{text-decoration:none;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
 .nav .btn{min-height:34px;padding:0 16px;font-size:13px}
+@media(max-width:760px){.nav .wrap{gap:6px 12px;padding:8px 16px 0}.nav .logo img{height:30px!important}.nav .btn{margin-left:auto}.nav nav{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;gap:22px;padding:6px 0 10px;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none}.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 </style>
 <header class="nav"><div class="wrap">
 <a class="logo" href="/" aria-label="BNFConsulting, accueil"><img src="/public/photos/v2/logo-noir.png" alt="BNFConsulting" style="height:38px;width:auto;display:block"></a>
@@ -68,12 +70,12 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .hero .lead{font-size:clamp(18px,2.2vw,24px);color:var(--mut);max-width:38ch;margin:22px auto 28px}
 .ctas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .hint{margin-top:12px;font-size:14px;color:var(--mut)}
-.stage{margin-top:clamp(48px,7vw,90px);display:flex;justify-content:center;align-items:center;perspective:1600px}
+.stage{margin-top:clamp(48px,7vw,90px);display:flex;justify-content:center;align-items:center}
 .stage .ph{transition:transform .1s linear}
-.st-c{width:clamp(220px,27vw,330px);z-index:2;transform:rotateX(calc((1 - var(--p,0)) * 24deg)) translateY(calc((1 - var(--p,0)) * 40px))}
+.st-c{width:clamp(220px,27vw,330px);z-index:2;transform:translateY(calc((1 - var(--p,0)) * 60px)) scale(calc(.92 + var(--p,0) * .08))}
 .st-l,.st-r{width:clamp(170px,21vw,260px);opacity:.98}
-.st-l{transform:translateX(calc(14% + (1 - var(--p,0)) * 30%)) rotateY(calc(18deg + (1 - var(--p,0)) * 14deg)) scale(.9)}
-.st-r{transform:translateX(calc(-14% - (1 - var(--p,0)) * 30%)) rotateY(calc(-18deg - (1 - var(--p,0)) * 14deg)) scale(.9)}
+.st-l{z-index:1;transform:translateX(calc(14% + (1 - var(--p,0)) * 30%)) rotate(calc(-5deg - (1 - var(--p,0)) * 7deg)) scale(.9)}
+.st-r{z-index:1;transform:translateX(calc(-14% - (1 - var(--p,0)) * 30%)) rotate(calc(5deg + (1 - var(--p,0)) * 7deg)) scale(.9)}
 @media(max-width:640px){.st-l,.st-r{display:none}.st-c{width:72vw}}
 </style>
 <section class="band hero" id="top"><div class="wrap">
@@ -126,13 +128,13 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .case .txt p{color:var(--mut);font-size:19px;margin:18px 0 0}
 .case ul{list-style:none;padding:0;margin:26px 0 0}.case li{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
 .case li b{display:block;font-weight:600}.case li span{color:var(--mut);font-size:15px}
-.fan{display:flex;justify-content:center;align-items:center;perspective:1800px;padding:30px 0}
+.fan{display:flex;justify-content:center;align-items:center;padding:30px 0 70px}
 .fan .ph{width:clamp(150px,19vw,270px)}
-.fan .ph:nth-child(1){transform:translateX(calc(22% + (1 - var(--p,0)) * 40%)) rotateY(calc(22deg + (1 - var(--p,0)) * 30deg)) scale(.88);z-index:1}
-.fan .ph:nth-child(2){z-index:3;transform:translateY(calc((1 - var(--p,0)) * 120px)) rotateX(calc((1 - var(--p,0)) * 20deg))}
-.fan .ph:nth-child(3){transform:translateX(calc(-22% - (1 - var(--p,0)) * 40%)) rotateY(calc(-22deg - (1 - var(--p,0)) * 30deg)) scale(.88);z-index:1}
+.fan .ph:nth-child(1){transform:translateX(calc(24% + (1 - var(--p,0)) * 40%)) rotate(calc(-6deg - (1 - var(--p,0)) * 8deg)) scale(.86);z-index:1}
+.fan .ph:nth-child(2){z-index:3;transform:translateY(calc((1 - var(--p,0)) * 70px))}
+.fan .ph:nth-child(3){transform:translateX(calc(-24% - (1 - var(--p,0)) * 40%)) rotate(calc(6deg + (1 - var(--p,0)) * 8deg)) scale(.86);z-index:1}
 .ex-head{text-align:center;padding-bottom:0}.ex-head h2{font-size:clamp(40px,6vw,76px)}.ex-head p{color:var(--mut);font-size:20px;max-width:42ch;margin:18px auto 0}
-@media(max-width:860px){.case,.case.flip{grid-template-columns:1fr;min-height:0}.case.flip .fan{order:2}.fan .ph{width:34vw}}
+@media(max-width:860px){.case,.case.flip{grid-template-columns:1fr;min-height:0;gap:8px}.case.flip .fan{order:-1}.fan{padding:10px 0 40px}.fan .ph{width:min(36vw,230px)}.fan .ph:nth-child(2){width:min(50vw,300px);transform:translateY(calc((1 - var(--p,0)) * 36px))}.fan .ph:nth-child(1){transform:translateX(calc(36% + (1 - var(--p,0)) * 20%)) rotate(calc(-7deg - (1 - var(--p,0)) * 5deg)) scale(.9)}.fan .ph:nth-child(3){transform:translateX(calc(-36% - (1 - var(--p,0)) * 20%)) rotate(calc(7deg + (1 - var(--p,0)) * 5deg)) scale(.9)}}
 </style>
 <section class="band ex-head" id="exemples"><div class="wrap">
 <h2 class="rv">Une app. Un seul commerce.</h2>
@@ -294,8 +296,9 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .node .w{display:block;color:var(--acd);font-weight:600;font-size:14px;margin-top:20px}
 .node b{display:block;font-family:Georgia,serif;font-weight:400;font-size:24px;margin:4px 0}
 .node p{margin:0;color:var(--mut);font-size:15px}
-.after{margin-top:46px;display:inline-flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:12px 22px;font-size:15px}
-.after b{color:var(--acd)}
+.after{margin-top:46px;display:inline-block;max-width:100%;box-sizing:border-box;background:#fff;border-radius:999px;padding:12px 22px;font-size:15px;line-height:1.5}
+.after b{color:var(--acd);margin-right:4px}
+@media(max-width:600px){.after{border-radius:22px;padding:14px 20px;text-align:left}}
 @media(max-width:760px){.flow{grid-template-columns:1fr;gap:34px;text-align:left}.flow .track{left:38px;right:auto;top:40px;bottom:40px;width:3px;height:auto}.flow .track i{width:100%;height:calc(var(--p,0) * 160%);max-height:100%}.node{display:grid;grid-template-columns:78px 1fr;gap:0 20px}.node .c{grid-row:span 3}.node .w{margin-top:6px}}
 </style>
 <section class="band met" id="methode"><div class="wrap">

@@ -80,8 +80,8 @@ a{color:#2F6F75}a:hover{color:#12383D}
 .nv-bar:hover{color:#FFFFFF}.nv-bar:hover .nv-bar-cta{text-decoration:underline}
 .nv-pill{display:inline-block;background:#16B1CC;color:#FFFFFF;border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.14em;line-height:1.2}
 .nv-nav{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.nv-nav .nv-pill{padding:3px 8px;font-size:10px}
-.nv-stage{position:relative;display:block;perspective:1600px;padding:40px 0 10px}
-.nv-ph{position:relative;width:clamp(230px,24vw,300px);aspect-ratio:300/630;border-radius:clamp(34px,3.6vw,46px);border:10px solid #12383D;overflow:hidden;box-shadow:0 50px 90px -40px rgba(14,44,48,.55),0 0 0 2px #24545A;background:#120a10;transform:rotateY(calc(-16deg * (1 - var(--p,1)))) rotateX(calc(14deg * (1 - var(--p,1))));transition:transform .15s linear;container-type:inline-size}
+.nv-stage{position:relative;display:block;padding:40px 0 10px}
+.nv-ph{position:relative;width:clamp(230px,24vw,300px);aspect-ratio:300/630;border-radius:clamp(34px,3.6vw,46px);border:10px solid #12383D;overflow:hidden;box-shadow:0 50px 90px -40px rgba(14,44,48,.55),0 0 0 2px #24545A;background:#120a10;transform:translateY(calc(40px * (1 - var(--p,1)))) rotate(calc(-6deg * (1 - var(--p,1)))) scale(calc(.94 + .06 * var(--p,1)));transition:transform .15s linear;container-type:inline-size}
 .nv-ph::after{content:"";position:absolute;top:2.6cqw;left:50%;width:30cqw;height:8cqw;margin-left:-15cqw;background:#12383D;border-radius:6cqw}
 .nv-scr{position:absolute;inset:0;background-size:cover;background-position:center;color:#fff;font-family:Poppins,sans-serif}
 .nv-hd{position:absolute;top:15cqw;left:5cqw;right:5cqw;display:flex;align-items:center;gap:3cqw;font-size:3.6cqw;line-height:1.3}
@@ -92,6 +92,7 @@ a{color:#2F6F75}a:hover{color:#12383D}
 .nv-notif i{flex:none;width:36px;height:36px;border-radius:10px;background:#6e1f2e;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
 .nv-notif small{display:block;color:#5D7A7E;font-size:12px;margin-bottom:2px}
 @media (max-width:860px){.nv-notif{transform:translate(-50%,calc(30px * (1 - var(--p,1))))}.nv-bar{font-size:13px}}
+@media (max-width:400px){#haut h1{font-size:clamp(34px,10.6vw,44px)!important}header>div{padding:12px 16px!important;gap:12px!important}header .btn{white-space:nowrap;padding:10px 14px!important;font-size:13px!important}#haut .btn{white-space:nowrap;padding:16px 22px!important;font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){.nv-ph,.nv-notif{transform:none!important;opacity:1!important}.nv-notif{transform:translate(-50%,0)!important}}
 </style>
 </head>
@@ -148,7 +149,7 @@ a{color:#2F6F75}a:hover{color:#12383D}
 <h2 style="margin:0;font-size:clamp(38px,4.8vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.02em">Votre commerce, <span class="it" style="color:#2F6F75">dans leur poche.</span></h2>
 <p style="margin:0;font-size:19px;line-height:1.6;color:#3F5B5F;font-weight:300;max-width:560px">Votre site internet, en mieux : une plateforme à votre image où vos clients vous trouvent, réservent, vous écrivent et reviennent.</p>
 <div style="display:flex;flex-direction:column;font-size:17px;max-width:560px"><div style="padding:14px 0;border-top:1px solid #D3E5E6">Rien à télécharger : un lien ou un QR code suffit</div><div style="padding:14px 0;border-top:1px solid #D3E5E6">Réservations et demandes rangées, un espace pour tout modifier</div><div style="padding:14px 0;border-top:1px solid #D3E5E6;border-bottom:1px solid #D3E5E6">Livrée en trois semaines, sans rien de technique à faire</div></div>
-<div style="font-size:16px;color:#3F5B5F">À partir de <strong style="color:#12383D;font-weight:600">1 490 €</strong> ou <strong style="color:#12383D;font-weight:600">149 €/mois</strong>.</div>
+<div style="font-size:16px;color:#3F5B5F">À partir de <strong style="color:#12383D;font-weight:600;white-space:nowrap">1 490 €</strong> ou <strong style="color:#12383D;font-weight:600;white-space:nowrap">149 €/mois</strong>.</div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
 <a class="btn" href="/app/" data-cta-location="bloc_app" style="background:#12383D;color:#FFFFFF;padding:18px 32px;font-size:17px">Découvrir l'app<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="btn" href="/app/#contact" data-cta-location="bloc_app_rappel" style="color:#12383D;padding:18px 10px;font-size:17px">Être rappelé</a>
