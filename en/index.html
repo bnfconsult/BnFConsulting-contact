@@ -87,6 +87,32 @@
           html{scroll-behavior:auto}
           *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
         }
+.nv-bar{display:block;position:relative;z-index:51;background:#0E2C30;color:#E6F4F5;text-align:center;text-decoration:none;font-size:14px;line-height:1.4;padding:11px 20px}
+.nv-bar strong{color:#7FD6E4;font-weight:600;letter-spacing:.04em}.nv-bar-cta{color:#FFFFFF;font-weight:500;margin-left:6px;white-space:nowrap}
+.nv-bar:hover{color:#FFFFFF}.nv-bar:hover .nv-bar-cta{text-decoration:underline}
+.nv-pill{display:inline-block;background:#16B1CC;color:#FFFFFF;border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.14em;line-height:1.2}
+.nv-nav{display:inline-flex;align-items:center;gap:8px}.nv-nav .nv-pill{padding:3px 8px;font-size:10px}
+.nv-stage{position:relative;display:block;perspective:1600px;padding:40px 0 10px}
+.nv-ph{position:relative;width:clamp(230px,24vw,300px);aspect-ratio:300/630;border-radius:clamp(34px,3.6vw,46px);border:10px solid #12383D;overflow:hidden;box-shadow:0 50px 90px -40px rgba(14,44,48,.55),0 0 0 2px #24545A;background:#120a10;transform:rotateY(calc(-16deg * (1 - var(--p,1)))) rotateX(calc(14deg * (1 - var(--p,1))));transition:transform .15s linear;container-type:inline-size}
+.nv-ph::after{content:"";position:absolute;top:2.6cqw;left:50%;width:30cqw;height:8cqw;margin-left:-15cqw;background:#12383D;border-radius:6cqw}
+.nv-scr{position:absolute;inset:0;background-size:cover;background-position:center;color:#fff;font-family:Poppins,sans-serif}
+.nv-hd{position:absolute;top:15cqw;left:5cqw;right:5cqw;display:flex;align-items:center;gap:3cqw;font-size:3.6cqw;line-height:1.3}
+.nv-lg{width:11cqw;height:11cqw;border-radius:50%;border:.5cqw solid #fff;display:grid;place-items:center;font-weight:600;font-size:3cqw;flex:none}
+.nv-ft{position:absolute;left:5cqw;right:5cqw;bottom:7cqw;display:flex;flex-direction:column;gap:2.6cqw;text-align:center;font-size:4cqw}
+.nv-ft b{background:#f4d9b8;color:#3b1d14;border-radius:3.4cqw;padding:3.8cqw;font-weight:600}.nv-ft span{background:rgba(255,255,255,.12);border:.3cqw solid rgba(255,255,255,.3);border-radius:3.4cqw;padding:3.8cqw}
+.nv-notif{position:absolute;z-index:3;top:0;left:50%;width:min(330px,92vw);transform:translate(calc(-50% - 70px),calc(30px * (1 - var(--p,1))));opacity:var(--p,1);display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:14px 16px;box-shadow:0 24px 50px -20px rgba(14,44,48,.45);color:#12383D;font-size:14px;line-height:1.4;text-align:left}
+.nv-notif i{flex:none;width:36px;height:36px;border-radius:10px;background:#6e1f2e;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
+.nv-notif small{display:block;color:#5D7A7E;font-size:12px;margin-bottom:2px}
+@media (max-width:860px){.nv-notif{transform:translate(-50%,calc(30px * (1 - var(--p,1))))}.nv-bar{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.nv-ph,.nv-notif{transform:none!important;opacity:1!important}.nv-notif{transform:translate(-50%,0)!important}}
+#nouveau-app .it{font-family:Georgia,serif;font-style:italic;font-weight:400}
+#nouveau-app .kick{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+#nouveau-app .btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;box-sizing:border-box;text-decoration:none;border-radius:999px;font-weight:500;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+#nouveau-app .btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(18,56,61,.6)}
+#nouveau-app,#nouveau-app .nv-scr{font-family:Montserrat,system-ui,sans-serif}
+.nv-hero{position:absolute;left:50%;top:112px;transform:translateX(-50%);white-space:nowrap;z-index:5;display:flex;align-items:center;gap:10px;max-width:calc(100% - 40px);box-sizing:border-box;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 18px 10px 10px;color:#fff;text-decoration:none;font-size:14px;line-height:1.3}
+.nv-hero:hover{background:rgba(255,255,255,.22)}.nv-hero b{font-weight:600}
+@media (max-width:860px){.nv-hero{top:92px;left:20px;right:20px;transform:none;white-space:normal;max-width:none;border-radius:18px;font-size:13px}}
     </style>
 </head>
 <body>
@@ -97,6 +123,7 @@
     <a href="#approche" style="color:#fff;opacity:.85">Approach</a>
     <a href="#methode" style="color:#fff;opacity:.85">Method</a>
     <a href="#formules" style="color:#fff;opacity:.85">Packages</a>
+    <a href="/en/app/" class="nv-nav" style="color:#fff">Your app<span class="nv-pill">New</span></a>
     <a href="#experts" style="color:#fff;opacity:.85">Experts</a>
     <a href="#domaines" style="color:#fff;opacity:.85">Sectors</a>
     <a href="#cas" style="color:#fff;opacity:.85">Case studies</a>
@@ -115,6 +142,7 @@
     <a href="#approche" data-closemenu style="color:#fff">Approach</a>
     <a href="#methode" data-closemenu style="color:#fff">Method</a>
     <a href="#formules" data-closemenu style="color:#fff">Packages</a>
+    <a href="/en/app/" style="color:#fff">Your app <span class="nv-pill" style="vertical-align:middle">New</span></a>
     <a href="#experts" data-closemenu style="color:#fff">Experts</a>
     <a href="#domaines" data-closemenu style="color:#fff">Sectors</a>
     <a href="#cas" data-closemenu style="color:#fff">Case studies</a>
@@ -128,6 +156,8 @@
 </div>
 
 <section id="top" data-hero style="position:relative;height:100svh;min-height:640px;overflow:hidden;background:#13292b;color:#fff">
+<a href="/en/app/" class="nv-hero" data-cta-location="bandeau_app"><span class="nv-pill">New</span><span>Your business, in your customers' pocket. <b>Discover the app ›</b></span></a>
+
   <div data-hero-img style="position:absolute;inset:-2% 0 0 0;will-change:transform">
     <img src="/public/photos/best-teinture-vert.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
   </div>
@@ -147,6 +177,32 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- NOUVEAU : Votre app -->
+<section id="nouveau-app" style="background:#FFFFFF;position:relative;overflow:hidden">
+<div style="max-width:1280px;margin:0 auto;padding:110px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:64px">
+<div data-rv="1" style="flex:1.1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div class="kick" style="display:flex;align-items:center;gap:12px;color:#2F6F75"><span class="nv-pill">New</span>Your app</div>
+<h2 style="margin:0;font-size:clamp(38px,4.8vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.02em">Your business, <span class="it" style="color:#2F6F75">in their pocket.</span></h2>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#3F5B5F;font-weight:300;max-width:560px">An app in your name and your colours, on iPhone and Android alike. Your customers book in three taps, and a simple notification brings them back.</p>
+<div style="display:flex;flex-direction:column;font-size:17px;max-width:560px"><div style="padding:14px 0;border-top:1px solid #D3E5E6">Nothing to download: a link or a QR code is enough</div><div style="padding:14px 0;border-top:1px solid #D3E5E6">Bookings, quotes and orders in one place</div><div style="padding:14px 0;border-top:1px solid #D3E5E6;border-bottom:1px solid #D3E5E6">Delivered in three weeks, nothing technical for you to do</div></div>
+<div style="font-size:16px;color:#3F5B5F">From <strong style="color:#12383D;font-weight:600">€1,490</strong> or <strong style="color:#12383D;font-weight:600">€149/month</strong>.</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<a class="btn" href="/en/app/" data-cta-location="bloc_app" style="background:#12383D;color:#FFFFFF;padding:18px 32px;font-size:17px">Discover the app<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn" href="/en/app/#contact" data-cta-location="bloc_app_rappel" style="color:#12383D;padding:18px 10px;font-size:17px">Get a call back</a>
+</div>
+</div>
+<div data-rv="2" style="flex:1 1 380px;min-width:0;display:flex;justify-content:center">
+<a href="/en/app/" class="nv-stage" aria-label="Example: La Maison Blanche app on an iPhone, with a notification" data-cta-location="bloc_app_iphone">
+<div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · now</small>Club night this Friday. Only 6 tables left.</div></div>
+<div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)">
+<div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div>
+<div class="nv-ft"><b>Book in 3 taps</b><span>Discover the venue</span></div>
+</div></div>
+</a>
+</div>
+</div>
 </section>
 
 <section id="approche" data-sticky="approche" style="position:relative;height:300vh;background:#f4f5f3">
@@ -608,5 +664,10 @@
 </script>
 <style>.lang-fab{position:fixed;top:200px;right:24px;z-index:1001;width:48px;height:48px;border-radius:50%;background:#549ba2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(84,155,162,.35);font-family:Montserrat,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;text-decoration:none;transition:all .3s ease}.lang-fab:hover{background:#33676d;color:#fff;transform:scale(1.08)}@media (max-width:767px){.lang-fab{top:auto;bottom:96px;right:16px;width:42px;height:42px;font-size:.65rem}}</style>
 <a href="/" class="lang-fab" hreflang="fr" aria-label="Version française">FR</a>
+<script>
+(function(){var s=document.querySelector('.nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
+function u(){tk=0;var r=s.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));s.style.setProperty('--p',p.toFixed(3));}
+addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
+</script>
 </body>
 </html>
