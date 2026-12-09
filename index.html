@@ -92,7 +92,28 @@ a{color:#2F6F75}a:hover{color:#12383D}
 .nv-notif i{flex:none;width:36px;height:36px;border-radius:10px;background:#6e1f2e;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600}
 .nv-notif small{display:block;color:#5D7A7E;font-size:12px;margin-bottom:2px}
 @media (max-width:860px){.nv-notif{transform:translate(-50%,calc(30px * (1 - var(--p,1))))}.nv-bar{font-size:13px}}
-@media (max-width:400px){#haut h1{font-size:clamp(34px,10.6vw,44px)!important}header>div{padding:12px 16px!important;gap:12px!important}header .btn{white-space:nowrap;padding:10px 14px!important;font-size:13px!important}#haut .btn{white-space:nowrap;padding:16px 22px!important;font-size:16px!important}}
+html{scroll-padding-top:84px}
+.mn-h,.mnav{display:none}
+@media (max-width:860px){html{scroll-padding-top:72px}}
+@media (max-width:1060px){
+.liens{display:none!important}
+.hd-row{padding:10px 6px 10px 20px!important;gap:10px!important}
+.hd-row img{height:36px!important}
+.hd-row .btn{margin-left:auto;min-height:0;padding:10px 16px!important;font-size:14px!important;white-space:nowrap}
+.mn-h{display:block;position:relative;flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mn-h span{position:absolute;left:13px;width:18px;height:1.5px;border-radius:2px;background:#12383D;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.mn-h span:first-child{top:18px}.mn-h span:last-child{top:25px}
+header.open .mn-h span:first-child{transform:translateY(3.5px) rotate(45deg)}header.open .mn-h span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;height:100vh;height:100dvh;overflow-y:auto;padding:12px 32px 40px;box-sizing:border-box;background:#fff;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s}
+header.open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1)}
+.mnav a{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:500;letter-spacing:-.01em;color:#12383D;text-decoration:none;padding:14px 0;border-bottom:1px solid #E4EEEE;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.mnav a .nv-pill{font-size:10px;padding:3px 8px}
+.mnav .mnav-cta{margin-top:28px;justify-content:center;border:0;border-radius:999px;background:#12383D;color:#fff;font-size:17px;padding:16px 24px}
+header.open .mnav a{opacity:1;transform:none}
+header.open .mnav a:nth-child(1){transition-delay:35ms}header.open .mnav a:nth-child(2){transition-delay:70ms}header.open .mnav a:nth-child(3){transition-delay:105ms}header.open .mnav a:nth-child(4){transition-delay:140ms}header.open .mnav a:nth-child(5){transition-delay:175ms}header.open .mnav a:nth-child(6){transition-delay:210ms}
+}
+@media (max-width:400px){.hd-row{padding:10px 4px 10px 16px!important;gap:6px!important}}
+@media (max-width:400px){#haut h1{font-size:clamp(34px,10.6vw,44px)!important}.hd-row .btn{padding:9px 13px!important;font-size:12.5px!important}.hd-row img{height:30px!important}#haut .btn{white-space:nowrap;padding:16px 22px!important;font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){.nv-ph,.nv-notif{transform:none!important;opacity:1!important}.nv-notif{transform:translate(-50%,0)!important}}
 </style>
 </head>
@@ -105,7 +126,7 @@ a{color:#2F6F75}a:hover{color:#12383D}
 
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px)">
-<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<div class="hd-row" style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
 <a href="#haut" aria-label="BNFConsulting, haut de page" style="display: flex"><img src="/public/photos/v2/logo-noir.png" data-img="logo-noir" alt="BNFConsulting" style="height: 46px; width: auto"></a>
 <nav class="liens" style="display: flex; gap: 34px; align-items: center">
 <a class="lien" href="#services">Services</a>
@@ -115,8 +136,10 @@ a{color:#2F6F75}a:hover{color:#12383D}
 <a class="lien nv-nav" href="/app/">Votre app<span class="nv-pill">Nouveau</span></a>
 </nav>
 <a class="btn" href="https://calendar.app.google/owbWjVDz11BNwd2V6" style="background: #12383D; color: #FFFFFF; padding: 12px 24px; font-size: 15px">Prendre rendez-vous</a>
+<button class="mn-h" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav-h"><span></span><span></span></button>
 </div>
 <div aria-hidden="true" style="height: 3px; background: #E4EEEE"><div id="pgbar" style="height: 3px; width: 0%; background: #16B1CC"></div></div>
+<nav class="mnav" id="mnav-h" aria-label="Menu"><a href="#services">Services</a><a href="#reference">Référence</a><a href="#mois">Accompagnement</a><a href="#tarifs">Tarifs</a><a href="/app/">Votre app <span class="nv-pill">Nouveau</span></a><a class="mnav-cta" href="https://calendar.app.google/owbWjVDz11BNwd2V6">Prendre rendez-vous</a></nav>
 </header>
 
 <!-- HERO -->
@@ -623,5 +646,6 @@ mesure();
 function u(){tk=0;var r=s.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));s.style.setProperty('--p',p.toFixed(3));}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
 </script>
+<script>(function(){var H=document.querySelector('header'),B=H&&H.querySelector('.mn-h');if(!B)return;function set(o){H.classList.toggle('open',o);B.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)}B.addEventListener('click',function(e){e.stopPropagation();set(!H.classList.contains('open'))});H.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});document.addEventListener('click',function(e){if(!H.contains(e.target))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:1061px)').addEventListener('change',function(){set(false)})})();</script>
 </body>
 </html>

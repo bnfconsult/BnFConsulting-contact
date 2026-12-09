@@ -55,14 +55,55 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .logo{font-weight:700;letter-spacing:.2em;font-size:13px;text-decoration:none;color:var(--ink)}
 .nav nav{display:flex;gap:24px;font-size:13px;margin-left:auto;flex-wrap:wrap}.nav nav a{text-decoration:none;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
 .nav .btn{min-height:34px;padding:0 16px;font-size:13px}
-@media(max-width:760px){.nav .wrap{gap:6px 12px;padding:8px 16px 0}.nav .logo img{height:30px!important}.nav .btn{margin-left:auto}.nav nav{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;gap:22px;padding:6px 0 10px;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none}.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+.mn{display:none}
+@media(max-width:820px){
+.nav .wrap{flex-wrap:nowrap;gap:8px;padding:0 6px 0 16px;min-height:56px}
+.nav .logo img{height:30px!important}
+.nav .btn{margin-left:auto;min-height:32px;padding:0 14px;font-size:13px;white-space:nowrap}
+.mn{display:block;position:relative;flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mn span{position:absolute;left:13px;width:18px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.mn span:first-child{top:18px}.mn span:last-child{top:25px}
+.nav.open .mn span:first-child{transform:translateY(3.5px) rotate(45deg)}.nav.open .mn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nav nav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 56px);height:calc(100dvh - 56px);overflow-y:auto;margin:0;display:flex;flex-direction:column;gap:0;padding:12px 32px 40px;background:#fff;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s}
+.nav.open nav{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1)}
+.nav nav a{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink);padding:13px 0;border-bottom:1px solid var(--line)}
+.nav nav a:last-child{border-bottom:0}
+.nav nav a{opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav.open nav a{opacity:1;transform:none}
+.nav.open nav a:nth-child(1){transition-delay:35ms}.nav.open nav a:nth-child(2){transition-delay:70ms}.nav.open nav a:nth-child(3){transition-delay:105ms}.nav.open nav a:nth-child(4){transition-delay:140ms}.nav.open nav a:nth-child(5){transition-delay:175ms}.nav.open nav a:nth-child(6){transition-delay:210ms}
+}
+[id]{scroll-margin-top:64px}
 </style>
 <header class="nav"><div class="wrap">
 <a class="logo" href="/en/" aria-label="BNFConsulting, home"><img src="/public/photos/v2/logo-noir.png" alt="BNFConsulting" style="height:38px;width:auto;display:block"></a>
-<nav><a href="/en/">Home</a><a href="#app">The app</a><a href="#exemples">Examples</a><a href="#methode">Method</a><a href="#tarifs">Plans</a><a href="#faq">Questions</a></nav>
+<nav id="mnav"><a href="/en/">Home</a><a href="#app">The app</a><a href="#exemples">Examples</a><a href="#methode">Method</a><a href="#tarifs">Plans</a><a href="#faq">Questions</a></nav>
 <a class="btn" href="#contact">Get a call back</a>
+<button class="mn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </div></header>
 
+<style>
+.film{background:#000;color:#fff;min-height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px 28px}
+.film video{display:block;height:min(78svh,calc(92vw * 16 / 9));aspect-ratio:9/16;width:auto;max-width:92vw;border-radius:clamp(22px,3vw,34px);background:#000;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.film .fbar{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:14px;color:#a1a1a6}
+.film .fbar button{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:980px;padding:9px 16px;cursor:pointer;min-height:38px}
+.film .fbar button:hover{background:rgba(255,255,255,.24)}
+.film .prog{width:min(220px,40vw);height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.film .prog i{display:block;height:100%;width:0;background:#fff}
+</style>
+<section class="film" id="film" aria-label="Presentation film of the Your app offer">
+<video id="filmv" src="/public/videos/app/film-app-9x16.mp4" poster="/public/photos/app/film-app-poster.jpg" muted playsinline preload="auto" aria-label="Presentation film of the Your app offer"></video>
+<div class="fbar"><span>The film · 18 s</span><span class="prog"><i id="filmp"></i></span><button type="button" id="films">Skip the film ›</button></div>
+</section>
+<script>
+(function(){const v=document.getElementById('filmv'),p=document.getElementById('filmp'),b=document.getElementById('films'),f=document.getElementById('film');let done=false;
+function go(){if(done)return;done=true;b.textContent='Watch again';if(scrollY<f.offsetHeight*.6)scrollTo({top:document.getElementById('top').getBoundingClientRect().top+scrollY-document.querySelector('.nav').offsetHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+v.addEventListener('timeupdate',()=>{p.style.width=(v.currentTime/(v.duration||18)*100)+'%'});
+v.addEventListener('ended',go);
+b.addEventListener('click',()=>{if(done){done=false;b.textContent='Skip the film ›';v.currentTime=0;v.play()}else{v.pause();go()}});
+v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!done)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()})},{threshold:.5});io.observe(v)}
+})();
+</script>
 <style>
 .hero{text-align:center;padding-bottom:40px;overflow:hidden}
 .kick{color:var(--acd);font-weight:600;font-size:17px;margin-bottom:12px}
@@ -408,6 +449,7 @@ S.mbC=`<div class="scr mb"><div class="body"><div class="serif" style="font-size
 document.querySelectorAll('[data-scr]').forEach(e=>e.innerHTML=S[e.dataset.scr]);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const NV=document.querySelector('.nav'),MB=NV.querySelector('.mn');function nvSet(o){NV.classList.toggle('open',o);MB.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''}MB.addEventListener('click',e=>{e.stopPropagation();nvSet(!NV.classList.contains('open'))});NV.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nvSet(false)));document.addEventListener('click',e=>{if(!NV.contains(e.target))nvSet(false)});addEventListener('keydown',e=>{if(e.key==='Escape')nvSet(false)});matchMedia('(min-width:821px)').addEventListener('change',()=>nvSet(false));
 const W=document.getElementById('words');W.innerHTML=W.textContent.split(' ').map(w=>'<span>'+w+'</span> ').join('');const ws=[...W.children];
 const ps=[...document.querySelectorAll('[data-p]')];const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tick=false;

@@ -594,6 +594,7 @@
       ? '<span style="font-size:26px;line-height:1;font-weight:300">×</span>'
       : '<span style="width:20px;height:1.5px;background:#fff;display:block"></span><span style="width:20px;height:1.5px;background:#fff;display:block"></span><span style="width:12px;height:1.5px;background:#7fc0c6;display:block;align-self:flex-end"></span>';
     document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.classList.toggle('menu-open', open);
   }
   burgerBtn.addEventListener('click', () => setMenu(!menuOpen));
   q('[data-closemenu]').forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -663,7 +664,7 @@
   tick();
 })();
 </script>
-<style>.lang-fab{position:fixed;top:200px;right:24px;z-index:1001;width:48px;height:48px;border-radius:50%;background:#549ba2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(84,155,162,.35);font-family:Montserrat,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;text-decoration:none;transition:all .3s ease}.lang-fab:hover{background:#33676d;color:#fff;transform:scale(1.08)}@media (max-width:767px){.lang-fab{top:auto;bottom:96px;right:16px;width:42px;height:42px;font-size:.65rem}}</style>
+<style>.lang-fab{position:fixed;top:200px;right:24px;z-index:1001;width:48px;height:48px;border-radius:50%;background:#549ba2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(84,155,162,.35);font-family:Montserrat,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;text-decoration:none;transition:all .3s ease}.menu-open .lang-fab{opacity:0;visibility:hidden}.lang-fab:hover{background:#33676d;color:#fff;transform:scale(1.08)}@media (max-width:767px){.lang-fab{top:auto;bottom:96px;right:16px;width:42px;height:42px;font-size:.65rem}}</style>
 <a href="/" class="lang-fab" hreflang="fr" aria-label="Version française">FR</a>
 <script>
 (function(){var s=document.querySelector('.nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
