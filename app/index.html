@@ -184,6 +184,44 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new Intersec
 <div class="kick rv" style="--d:.2s;margin:34px 0 0">Exemples d'interventions ↓</div>
 </div></section>
 
+<style>
+.ph.shot img{position:absolute;left:0;right:0;bottom:0;top:8cqw;width:100%;height:calc(100% - 8cqw);object-fit:cover;object-position:top}
+.pl .sl,.pl .in{opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pl .on{opacity:1;transform:none}
+.pl video.in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.pl img.in{top:0;height:100%}
+.ex-own{font-size:13px;font-weight:600;color:#fff;background:#12383D;border-radius:980px;padding:5px 12px;display:inline-block;margin-bottom:14px}
+</style>
+<section class="band"><div class="wrap case">
+<div class="fan" data-p>
+<div class="ph shot" style="background:#fff"><img src="/public/photos/app/frame/frame-gouts.jpg" alt="FRAME, choix des goûts" loading="lazy"></div><div class="ph shot pl" data-pl style="background:#000"><video class="in" muted playsinline preload="none" data-src="/public/videos/app/frame-logo.mp4" aria-label="Animation du logo FRAME"></video><img class="sl" src="/public/photos/app/frame/frame-accueil.jpg" alt="FRAME, écran d'accueil avec une recommandation et sa note" loading="lazy"><img class="sl" src="/public/photos/app/frame/frame-vu.jpg" alt="FRAME, noter un film déjà vu" loading="lazy"><img class="sl" src="/public/photos/app/frame/frame-bienvenue.jpg" alt="FRAME, écran de bienvenue" loading="lazy"></div><div class="ph shot" style="background:#fff"><img src="/public/photos/app/frame/frame-abonnements.jpg" alt="FRAME, choix des abonnements" loading="lazy"></div>
+</div>
+<div class="txt">
+<div class="ex-own rv">Notre app · en ligne</div>
+<div class="tag rv">Films et séries · sur vos plateformes</div>
+<h3 class="rv" style="--d:.1s">FRAME</h3>
+<p class="rv" style="--d:.15s">Ce soir, sur vos plateformes. FRAME apprend vos goûts et vous donne votre note pour chaque film.</p>
+<ul>
+<li class="rv" style="--d:.2s"><b>Un algorithme qui vous ressemble</b><span>Il apprend à chaque film noté.</span></li><li class="rv" style="--d:.25s"><b>Seulement ce que vous pouvez voir</b><span>Vos abonnements, vos cinémas. Rien d'autre.</span></li><li class="rv" style="--d:.3s"><b>Dites simplement votre envie</b><span>« Un film drôle ce soir » : FRAME trouve pour vous.</span></li><li class="rv" style="--d:.35s"><b>À deux</b><span>Deux profils, un film qui plaît aux deux.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--alt)"><div class="wrap case flip">
+<div class="txt">
+<div class="ex-own rv">Notre app · en ligne</div>
+<div class="tag rv">Sorties · lieux · mairies</div>
+<h3 class="rv" style="--d:.1s">Frame Events</h3>
+<p class="rv" style="--d:.15s">Tout ce qu'on peut faire autour de soi ce soir, sur une carte. Le rayon se mesure en minutes, jamais en kilomètres.</p>
+<ul>
+<li class="rv" style="--d:.2s"><b>La carte du soir</b><span>Bars, restos, concerts, expos, marchés. Ce qui est ouvert à l'heure où l'on arrive.</span></li><li class="rv" style="--d:.25s"><b>Une soirée composée au micro</b><span>« Un verre puis un concert, pas plus de 20 minutes. »</span></li><li class="rv" style="--d:.3s"><b>Les lieux et les mairies publient</b><span>Une affiche sur la carte des gens à proximité, qui disparaît après l'événement.</span></li><li class="rv" style="--d:.35s"><b>Ouvert à Paris, Versailles et Thoiry</b><span>D'autres zones suivront.</span></li>
+</ul>
+</div>
+<div class="fan" data-p>
+<div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot pl" data-pl style="background:#0b1416"><img class="in" src="/public/photos/app/frame/fe-logo.jpg" alt="Animation du logo Frame Events"><img class="sl" src="/public/photos/app/frame/fe-carte.jpg" alt="Frame Events, la carte avec un événement" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"></div>
+</div>
+</div></section>
+
 <section class="band"><div class="wrap case">
 <div class="fan" data-p>
 <div class="ph" data-scr="mbA"></div>
@@ -200,24 +238,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new Intersec
 <li class="rv" style="--d:.3s"><b>À emporter et plateaux entreprises</b><span>Commandés depuis le bureau.</span></li>
 <li class="rv" style="--d:.35s"><b>Un cadeau de bienvenue</b><span>Pour transformer un visiteur en habitué.</span></li>
 </ul>
-</div>
-</div></section>
-
-<section class="band" style="background:var(--alt)"><div class="wrap case flip">
-<div class="txt">
-<div class="tag rv">Sorties · mairies · offices de tourisme</div>
-<h3 class="rv" style="--d:.1s">Toutes les sorties, sur une carte.</h3>
-<p class="rv" style="--d:.15s">73 sorties aujourd'hui, à moins de 40 minutes. On ouvre, on choisit, on y va.</p>
-<ul>
-<li class="rv" style="--d:.2s"><b>La carte autour de soi</b><span>Bars, expos, messes, événements. Filtrés d'un geste.</span></li>
-<li class="rv" style="--d:.25s"><b>L'agenda du jour</b><span>Ce soir, demain, ce week-end.</span></li>
-<li class="rv" style="--d:.3s"><b>Les organisateurs publient eux-mêmes</b><span>Un espace dédié pour la mairie et les lieux.</span></li>
-</ul>
-</div>
-<div class="fan" data-p>
-<div class="ph" data-scr="soon"></div>
-<div class="ph" data-scr="map"></div>
-<div class="ph" data-scr="me"></div>
 </div>
 </div></section>
 
@@ -458,5 +478,14 @@ function upd(){tick=false;const vh=innerHeight;for(const e of ps){const r=e.getB
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 const MSG_OK='Merci ! On vous rappelle sous 24 h.',MSG_KO='Envoi impossible. Appelez-nous au 06 68 14 79 15.';const F=document.getElementById('f'),OK=document.getElementById('ok');F.addEventListener('submit',async e=>{e.preventDefault();const b=F.querySelector('button');b.disabled=true;OK.textContent='Envoi…';try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});if(!r.ok)throw 0;F.reset();OK.textContent=MSG_OK;if(window.gtag)gtag('event','generate_lead',{form:'app'})}catch(_){OK.textContent=MSG_KO}b.disabled=false});
 }</script>
+<script>
+(function(){const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-pl]').forEach(p=>{const sl=[...p.querySelectorAll('.sl')],intro=p.querySelector('.in');let i=-1,t=null,started=false,vis=false;
+function show(el){p.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function next(){i=(i+1)%sl.length;show(sl[i]);clearTimeout(t);if(vis)t=setTimeout(next,2800)}
+function start(){started=true;if(R||!intro){next();return}show(intro);if(intro.tagName==='VIDEO'){if(!intro.src)intro.src=intro.dataset.src;intro.currentTime=0;intro.play().catch(next);intro.onended=()=>{if(vis)next()};}else t=setTimeout(next,2200)}
+if(R){next();return}
+new IntersectionObserver(e=>e.forEach(x=>{vis=x.isIntersecting;if(vis&&!started)start();else if(vis&&i>=0&&!t)t=setTimeout(next,1200);else if(!vis){clearTimeout(t);t=null}}),{threshold:.35}).observe(p)})})();
+</script>
 </body>
 </html>
