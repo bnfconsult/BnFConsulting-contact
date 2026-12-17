@@ -115,16 +115,51 @@
 @media (max-width:860px){.nv-hero{border-radius:18px;font-size:13px}}
 @media (max-width:400px){.nv-long{display:none}#top{min-height:700px!important}}
     </style>
+<style id="en-bar">
+/* barre fixe : taille et couleur constantes */
+html{scroll-padding-top:72px}
+.en-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;box-sizing:border-box;padding:10px clamp(20px,4vw,56px);background:#0d1d1f;color:#fff;-webkit-transform:translateZ(0);transform:translateZ(0)}
+#burgerBtn{position:static!important;width:44px!important;height:44px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-right:-8px}
+</style>
+<link rel="preload" as="font" href="/public/cartes/regular.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/public/cartes/cartes.css?v=1">
+<script src="/public/cartes/cartes.js?v=1" defer></script>
 </head>
 <body>
+<div class="dc" id="top">
+<div class="dchead"><div class="wrap bar"><a href="#top" class="brand"><img src="/public/cartes/85.png" alt="BNFConsulting"></a>
+ <nav id="nav" aria-label="Main menu"><a href="#approche">Approach</a><a href="#methode">Method</a><a href="#formules">Packages</a><a href="/en/app/">Your web app<span class="nouv">New</span></a><a href="#cas">Case studies</a><a href="#contact" class="mobile">Contact</a></nav>
+ <div class="tools"><a class="lang" href="/" hreflang="fr" aria-label="Version française"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> FR</a><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a call</a><button type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" id="toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div></div></div>
+<!-- CARTE 1 · OUVERTURE ET FILM -->
+<section class="hero" aria-label="BNFConsulting" data-scene="0">
+    <div class="panorama" aria-hidden="true">
+      <div class="landscape current"><picture class="scenery"><source media="(max-width:680px)" srcset="/public/cartes/alp-mobile.webp"><img fetchpriority="high" src="/public/cartes/21.webp" alt=""></picture></div>
+      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/altitude.mp4" poster="/public/cartes/city.jpg"></video></div>
+      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/visite.mp4" poster="/public/cartes/layotte.jpg"></video></div>
+      <div class="shade"></div><canvas class="corona"></canvas>
+    </div>
+    <div class="wrap heroContent"><div class="eyebrow">Strategy and operations consulting</div>
+      <h1><span class="line"><span>See further.</span></span> <span class="line"><span><em>Act with purpose</em><i></i></span></span></h1>
+      <p>AI training, visibility, tools and web apps: one partner to move your business forward.</p>
+      <div class="actions"><a href="#contact" class="btn primary">Find my starting point</a><button class="watch" type="button" data-film><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg></span>Play film <small>00:24</small></button></div>
+    </div>
+    <div class="wrap base">
+      <a class="scroll" href="#nouveau-app"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>Explore BNF</a>
+      <div class="frames" role="group" aria-label="Portfolio views"><button type="button" data-scene-index="0" aria-pressed="true" aria-label="Mountain"><img src="/public/cartes/thumb0.webp" alt=""></button><button type="button" data-scene-index="1" aria-pressed="false" aria-label="City"><img src="/public/cartes/thumb1.webp" alt=""></button><button type="button" data-scene-index="2" aria-pressed="false" aria-label="Terrace"><img src="/public/cartes/thumb2.webp" alt=""></button></div>
+    </div>
+  </section>
+  <dialog id="film" aria-label="BNF film"><button type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><video controls playsinline preload="none" src="/public/cartes/bnf.mp4" aria-describedby="film-caption"></video><p id="film-caption">Silent reel · A city in the clouds, architectural details, and a visit to Layotte’s terrace.</p></dialog>
+<button class="motionSwitch" type="button" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
+</div>
 
-<header data-nav style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px clamp(20px,4vw,56px);border-bottom:1px solid transparent;transition:background .5s, padding .5s, border-color .5s;color:#fff">
+
+<header data-nav class="en-bar">
   <a href="#top" style="display:flex;align-items:center"><img src="/public/photos/logo-bnf-blanc.png?v=20261008" alt="BNFConsulting" style="height:34px;width:auto;display:block"></a>
   <nav class="nav-full" style="align-items:center;gap:clamp(18px,2.4vw,36px);font-size:13px;font-weight:500;letter-spacing:.04em;white-space:nowrap">
     <a href="#approche" style="color:#fff;opacity:.85">Approach</a>
     <a href="#methode" style="color:#fff;opacity:.85">Method</a>
     <a href="#formules" style="color:#fff;opacity:.85">Packages</a>
-    <a href="/en/app/" class="nv-nav" style="color:#fff">Your app<span class="nv-pill">New</span></a>
+    <a href="/en/app/" class="nv-nav" style="color:#fff">Your web app<span class="nv-pill">New</span></a>
     <a href="#experts" style="color:#fff;opacity:.85">Experts</a>
     <a href="#domaines" style="color:#fff;opacity:.85">Sectors</a>
     <a href="#cas" style="color:#fff;opacity:.85">Case studies</a>
@@ -132,70 +167,47 @@
   <div class="nav-full" style="align-items:center;gap:12px">
     <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#fff;color:#13292b;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;transition:background .3s">Book a call <span style="width:6px;height:6px;background:#19b3dc;display:inline-block"></span></a>
   </div>
-</header>
-
 <button class="nav-burger" id="burgerBtn" aria-label="Menu" style="position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(13,29,31,.82);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 12px 32px -8px rgba(13,29,31,.55);color:#fff;align-items:center;justify-content:center;cursor:pointer;transition:transform .4s cubic-bezier(.16,1,.3,1)">
   <span id="burgerIcon" style="display:flex;flex-direction:column;gap:5px"><span style="width:20px;height:1.5px;background:#fff;display:block"></span><span style="width:20px;height:1.5px;background:#fff;display:block"></span><span style="width:12px;height:1.5px;background:#7fc0c6;display:block;align-self:flex-end"></span></span>
 </button>
+</header>
+
 
 <div id="menuPanel" style="display:none;position:fixed;inset:0;z-index:55;background:#0d1d1f;color:#fff;padding:120px 28px 110px;flex-direction:column;justify-content:flex-end;gap:48px">
   <nav style="display:flex;flex-direction:column;gap:6px;font-size:34px;font-weight:500;letter-spacing:-.02em">
     <a href="#approche" data-closemenu style="color:#fff">Approach</a>
     <a href="#methode" data-closemenu style="color:#fff">Method</a>
     <a href="#formules" data-closemenu style="color:#fff">Packages</a>
-    <a href="/en/app/" style="color:#fff">Your app <span class="nv-pill" style="vertical-align:middle">New</span></a>
+    <a href="/en/app/" style="color:#fff">Your web app <span class="nv-pill" style="vertical-align:middle">New</span></a>
     <a href="#experts" data-closemenu style="color:#fff">Experts</a>
     <a href="#domaines" data-closemenu style="color:#fff">Sectors</a>
     <a href="#cas" data-closemenu style="color:#fff">Case studies</a>
     <a href="/en/articles/" data-closemenu style="color:#fff">Articles</a>
     <a href="#contact" data-closemenu style="color:#7fc0c6">Contact</a>
+    <a href="/" hreflang="fr" style="color:#fff">Français</a>
   </nav>
   <div style="display:flex;flex-direction:column;gap:16px">
-    <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" style="padding:18px 24px;border-radius:999px;background:#fff;color:#13292b;font-size:15px;font-weight:600;text-align:center">Book a call — 30 min</a>
+    <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" style="padding:18px 24px;border-radius:999px;background:#fff;color:#13292b;font-size:15px;font-weight:600;text-align:center">Book a call</a>
     <p style="margin:0;font-size:13px;color:rgba(255,255,255,.6)">contact@bnf-consulting.fr · Yvelines · Île-de-France</p>
   </div>
 </div>
-
-<section id="top" data-hero style="position:relative;height:100svh;min-height:640px;overflow:hidden;background:#13292b;color:#fff">
-
-  <div data-hero-img style="position:absolute;inset:-2% 0 0 0;will-change:transform">
-    <img src="/public/photos/best-teinture-vert.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
-  </div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,29,31,.45) 0%,rgba(13,29,31,.15) 40%,rgba(13,29,31,.85) 100%)"></div>
-  <div data-hero-content style="position:relative;height:100%;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(28px,5vh,56px);will-change:transform,opacity">
-    <a href="/en/app/" class="nv-hero" data-cta-location="bandeau_app"><span class="nv-pill">New</span><span><span class="nv-long">Your business, in your customers' pocket. </span><b>Discover the app ›</b></span></a>
-    <div data-reveal="up" data-delay="100" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.8)"><span style="width:40px;height:1px;background:#7fc0c6;display:block"></span>Consulting firm · Île-de-France</div>
-    <h1 style="margin:0;font-weight:500;font-size:clamp(46px,8vw,132px);line-height:.96;letter-spacing:-.045em">
-      <span data-reveal="mask" data-delay="150" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;transform:translateY(110%)">You have</span></span>
-      <span data-reveal="mask" data-delay="280" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;transform:translateY(110%)">a goal.</span></span>
-      <span data-reveal="mask" data-delay="410" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;transform:translateY(110%)">We chart <em style="font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.03em;color:#a9d6dd">the way.</em></span></span>
-    </h1>
-    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;border-top:1px solid rgba(255,255,255,.2);padding-top:clamp(20px,3vh,32px)">
-      <p data-reveal="up" data-delay="600" style="margin:0;max-width:520px;font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:rgba(255,255,255,.85);text-wrap:pretty">BNFConsulting coordinates the expertise that helps business leaders reach their growth goals.</p>
-      <div data-reveal="up" data-delay="720" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;flex:0 1 480px;max-width:100%">
-        <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" style="text-align:center;padding:16px 26px;border-radius:999px;background:#fff;color:#13292b;font-size:14px;font-weight:600;transition:background .3s">Talk about your business</a>
-        <a href="#methode" style="text-align:center;padding:16px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:14px;font-weight:500;transition:background .3s, border-color .3s">Discover the method ↓</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- NOUVEAU : Votre app -->
 <section id="nouveau-app" style="background:#FFFFFF;position:relative;overflow:hidden">
 <div style="max-width:1280px;margin:0 auto;padding:110px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:64px">
 <div data-rv="1" style="flex:1.1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<div class="kick" style="display:flex;align-items:center;gap:12px;color:#2F6F75"><span class="nv-pill">New</span>Your app</div>
-<h2 style="margin:0;font-size:clamp(38px,4.8vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.02em">Your business, <span class="it" style="color:#2F6F75">in their pocket.</span></h2>
+<div class="kick" style="display:flex;align-items:center;gap:12px;color:#2F6F75"><span class="nv-pill">New</span>Your web app</div>
+<h2 style="margin:0;font-size:clamp(38px,4.8vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.02em">Your website, <span class="it" style="color:#2F6F75">rebuilt as a web&nbsp;app.</span></h2>
 <p style="margin:0;font-size:19px;line-height:1.6;color:#3F5B5F;font-weight:300;max-width:560px">Your website, only better: a platform in your image where customers find you, book, write to you and come back.</p>
 <div style="display:flex;flex-direction:column;font-size:17px;max-width:560px"><div style="padding:14px 0;border-top:1px solid #D3E5E6">Nothing to download: a link or a QR code is enough</div><div style="padding:14px 0;border-top:1px solid #D3E5E6">Requests sorted, a space to edit everything</div><div style="padding:14px 0;border-top:1px solid #D3E5E6;border-bottom:1px solid #D3E5E6">Delivered in three weeks, nothing technical for you to do</div></div>
 <div style="font-size:16px;color:#3F5B5F">From <strong style="color:#12383D;font-weight:600;white-space:nowrap">€1,490</strong> or <strong style="color:#12383D;font-weight:600;white-space:nowrap">€149/month</strong>.</div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-<a class="btn" href="/en/app/" data-cta-location="bloc_app" style="background:#12383D;color:#FFFFFF;padding:18px 32px;font-size:17px">Discover the app<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn" href="/en/app/" data-cta-location="bloc_app" style="background:#12383D;color:#FFFFFF;padding:18px 32px;font-size:17px">Discover the web app<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="btn" href="/en/app/#contact" data-cta-location="bloc_app_rappel" style="color:#12383D;padding:18px 10px;font-size:17px">Get a call back</a>
 </div>
 </div>
 <div data-rv="2" style="flex:1 1 380px;min-width:0;display:flex;justify-content:center">
-<a href="/en/app/" class="nv-stage" aria-label="Example: La Maison Blanche app on an iPhone, with a notification" data-cta-location="bloc_app_iphone">
+<a href="/en/app/" class="nv-stage" aria-label="Example: La Maison Blanche web app on an iPhone, with a notification" data-cta-location="bloc_app_iphone">
 <div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · now</small>New request: private hire for 40 guests.</div></div>
 <div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)">
 <div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div>
@@ -501,25 +513,24 @@
 .cas-link:hover .cas-img{transform:translateY(-6px);box-shadow:0 1px 0 rgba(19,41,43,.06), 0 40px 70px -30px rgba(19,41,43,.4)}
 </style>
 
-<section id="contact" style="background:#13292b;color:#fff;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<div class="dc">
+<!-- CARTE 2 · PREMIER ÉCHANGE -->
+<section class="end" id="contact"><div class="wrap"><div class="eyebrow">First conversation</div><h2>What’s your <em>next decision?</em></h2><p>In 20 minutes, we’ll discuss your situation and identify a practical next step.</p><div class="actions"><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a call</a><a href="#demande" class="textlink">Tell us about your project</a></div></div></section>
+</div>
+<section id="demande" style="background:#13292b;color:#fff;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(48px,6vw,112px)">
     <div style="display:flex;flex-direction:column;gap:32px">
-      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#7fc0c6"><span style="width:40px;height:1px;background:#7fc0c6;display:block"></span>Contact</div>
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#7fc0c6"><span style="width:40px;height:1px;background:#7fc0c6;display:block"></span>In writing</div>
       <h2 style="margin:0;font-size:clamp(44px,6.4vw,108px);font-weight:500;letter-spacing:-.045em;line-height:.96">
         <span data-reveal="mask" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block">Tell us about</span></span>
-        <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#a9d6dd">your business.</span></span>
+        <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#a9d6dd">your project.</span></span>
       </h2>
-      <p data-reveal="up" data-delay="200" style="margin:0;max-width:480px;font-size:clamp(15px,1.2vw,18px);line-height:1.7;color:rgba(255,255,255,.78)">A first conversation lets us understand your situation, your goals and the topics worth exploring.</p>
-      <div data-reveal="up" data-delay="280" style="display:flex;flex-wrap:wrap;gap:12px">
-        <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" style="flex:1 1 240px;text-align:center;padding:18px 28px;border-radius:999px;background:#fff;color:#13292b;font-size:15px;font-weight:600;transition:background .3s">Book a call — 30 min</a>
-      </div>
-      <div data-reveal="up" data-delay="340" style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:rgba(255,255,255,.78);margin-top:8px">
+            <div data-reveal="up" data-delay="340" style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:rgba(255,255,255,.78);margin-top:8px">
         <a href="mailto:contact@bnf-consulting.fr" style="color:#fff">contact@bnf-consulting.fr</a>
         <span>Yvelines · Île-de-France · Working across France</span>
       </div>
     </div>
     <form action="https://formspree.io/f/mbdaboon" method="POST" data-reveal="up" data-delay="200" style="display:flex;flex-direction:column;gap:8px;padding:clamp(28px,3.4vw,52px);border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);align-self:start">
-      <p style="margin:0 0 12px;font-family:Georgia,serif;font-style:italic;font-size:22px;color:#fff">or leave us a message</p>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Full name</span><input name="nom" required placeholder="John Smith" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Email</span><input name="email" type="email" required placeholder="john@company.com" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Phone</span><input name="telephone" type="tel" placeholder="+33 6 00 00 00 00" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
@@ -664,8 +675,6 @@
   tick();
 })();
 </script>
-<style>.lang-fab{position:fixed;top:200px;right:24px;z-index:1001;width:48px;height:48px;border-radius:50%;background:#549ba2;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(84,155,162,.35);font-family:Montserrat,system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;text-decoration:none;transition:all .3s ease}.menu-open .lang-fab{opacity:0;visibility:hidden}.lang-fab:hover{background:#33676d;color:#fff;transform:scale(1.08)}@media (max-width:767px){.lang-fab{top:auto;bottom:96px;right:16px;width:42px;height:42px;font-size:.65rem}}</style>
-<a href="/" class="lang-fab" hreflang="fr" aria-label="Version française">FR</a>
 <script>
 (function(){var s=document.querySelector('.nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
 function u(){tk=0;var r=s.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));s.style.setProperty('--p',p.toFixed(3));}
