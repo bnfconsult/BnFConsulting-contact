@@ -9,7 +9,7 @@ window.bnfAtmosphere = function(canvas) {
   const sparks=Array.from({length:520},()=>[random(),random(),random(),random(),random()])
   const stars=Array.from({length:265},()=>[random(),random(),random(),random()])
   const tau=Math.PI*2
-  let w,h,ratio,small,mobileY,mobileR,mask,light,grain,spread
+  let w,h,ratio,small,mobileY,mobileR,scaleM,shiftX,shiftY,mask,light,grain,spread
   const texture=(size,colors)=>{
     const sheet=document.createElement('canvas')
     sheet.width=sheet.height=size
@@ -21,19 +21,32 @@ window.bnfAtmosphere = function(canvas) {
   light=texture(196,[[0,'#fff'],[.04,'#baefff'],[.11,'#53daffd9'],[.28,'#159df17f'],[.66,'#0064fe29'],[1,'#0055ed00']])
   grain=texture(32,[[0,'#fff'],[.2,'#d7faff'],[.45,'#68deff80'],[1,'#229fff00']])
   spread=texture(512,[[0,'#006fff00'],[.44,'#0860cf0d'],[.63,'#008bf650'],[.696,'#00a4ff90'],[.716,'#7aeaffd0'],[.738,'#009bff8a'],[.79,'#0074e342'],[1,'#002be000']])
+  let key=''
   function resize(){
+    const copyTop=document.querySelector('.heroContent')?.offsetTop
+    const k=[canvas.clientWidth,canvas.clientHeight,copyTop].join()
+    if(!canvas.clientWidth)return // ecran masque
+    if(k===key)return // la barre d'adresse du telephone se replie : rien a redessiner
+    key=k
     w=canvas.clientWidth;h=canvas.clientHeight
     small=w<=680;ratio=Math.min(devicePixelRatio||1,small?1.5:1.35,1900/w)
     if(small){
+      // Telephone : la photo est cadree pour que la crete passe au milieu de l'anneau,
+      // comme sur grand ecran. L'anneau tient entre la barre et le titre.
       const header=document.querySelector('.bar').offsetHeight
       const copy=document.querySelector('.heroContent')
-      const intro=copy.offsetTop+parseFloat(getComputedStyle(copy).paddingTop)
-      mobileY=(header+intro)*.5
-      mobileR=Math.max(42,Math.min(w*.265,(intro-header)*.5-22))
+      const band=Math.max(120,copy.offsetTop-header)
+      mobileR=Math.max(50,Math.min(w*.25,band*.46))
+      mobileY=header+band*.54
+      scaleM=Math.max(mobileR/150,w*.00142,mobileY/350)
+      shiftX=w*.64-738*scaleM;shiftY=mobileY-358*scaleM
+      const st=canvas.closest('.panorama').style
+      st.setProperty('--mx',shiftX+'px');st.setProperty('--my',shiftY+'px')
+      st.setProperty('--mw',1000*scaleM+'px');st.setProperty('--mh',750*scaleM+'px')
     }
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     ctx.setTransform(ratio,0,0,ratio,0,0)
-    const s=Math.max(w/1000,h/750),dx=(w-s*1000)*(small?.64:.5),dy=(h-s*750)*.2
+    const s=small?scaleM:Math.max(w/1000,h/750),dx=small?shiftX:(w-s*1000)*.5,dy=small?shiftY:(h-s*750)*.2
     mask=new Path2D()
     mask.moveTo(0,0)
     for(const [x,y] of ridge)mask.lineTo(dx+x*s,dy+y*s)
@@ -47,7 +60,7 @@ window.bnfAtmosphere = function(canvas) {
     const t=time*.001
     const open=still?1:1-Math.pow(1-Math.min(1,t/1.65),4)
     const r=(small?mobileR:Math.min(w*.199,h*.286))*(1+.013*Math.sin(t*1.39)+scroll*.17)
-    const cx=w*(small?.61:.742)+mx*r*.066
+    const cx=w*(small?.64:.742)+mx*r*.066
     const cy=(small?mobileY:h*.478)+my*r*.05-scroll*r*.33
     ctx.clearRect(0,0,w,h)
     ctx.globalCompositeOperation='lighter'
@@ -148,6 +161,7 @@ window.bnfAtmosphere = function(canvas) {
   'use strict'
   const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
   const html=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  const compact=matchMedia('(max-width:960px)')
   const pause=one('.motionSwitch'),hero=one('.hero'),film=one('#film')
   const en=html.lang.startsWith('en')
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n))
@@ -195,7 +209,7 @@ window.bnfAtmosphere = function(canvas) {
     if(delta>=1000/36){
       last=now;elapsed+=delta
       x+=(tx-x)*.095;y+=(ty-y)*.095
-      atmosphere.draw(elapsed,x,y,parallax,false)
+      atmosphere.draw(elapsed,x,y,compact.matches?0:parallax,false)
     }
     frame=requestAnimationFrame(animate)
   }
@@ -254,10 +268,10 @@ window.bnfAtmosphere = function(canvas) {
     if(hero){
       parallax=clamp(top/hero.offsetHeight)
       if(parallax<1||stopped){
-        const motion=stopped?0:parallax
+        const motion=stopped||compact.matches?0:parallax // telephone : le decor defile avec la page, sans a-coups
         one('.panorama').style.transform='translate3d(0,'+motion*16+'%,0) scale('+(1+.13*motion)+')'
         one('.heroContent').style.transform='translate3d(0,'+motion*9+'%,0)'
-        one('.heroContent').style.opacity=String(1-clamp((motion-.18)*1.62))
+        one('.heroContent').style.opacity=motion?String(1-clamp((motion-.18)*1.62)):''
       }
     }
   }

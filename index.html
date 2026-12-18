@@ -10,7 +10,7 @@
       gtag('config', 'G-SS92XFM5CQ');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>BNFConsulting — Conseil aux dirigeants, IA et visibilité · Yvelines</title>
@@ -131,8 +131,13 @@ section[data-sec="man"]>div{height:100svh!important}
 }
 </style>
 <link rel="preload" as="font" href="/public/cartes/regular.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/public/cartes/cartes.css?v=1">
-<script src="/public/cartes/cartes.js?v=1" defer></script>
+<link rel="stylesheet" href="/public/cartes/cartes.css?v=3">
+<script>window.bnfVue=function(h){h=(h||'').slice(1);return{services:'services','nouveau-app':'services',tarifs:'services',formules:'services',autres:'services',contact:'contact',demande:'contact'}[h]||'accueil'};document.documentElement.dataset.vue=bnfVue(location.hash)</script>
+<link rel="stylesheet" href="/public/onglets/onglets.css?v=3">
+<link rel="stylesheet" href="/public/onglets/ecrans.css?v=3">
+<link rel="stylesheet" href="/public/onglets/telephones.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Yellowtail&display=swap" media="print" onload="this.media='all'">
+<script src="/public/cartes/cartes.js?v=3" defer></script>
 </head>
 <body>
 
@@ -140,10 +145,10 @@ section[data-sec="man"]>div{height:100svh!important}
 
 <div class="dc" id="top">
 <div class="dchead"><div class="wrap bar"><a href="#top" class="brand"><img src="/public/cartes/85.png" alt="BNFConsulting"></a>
- <nav id="nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#reference">Référence</a><a href="#mois">Accompagnement</a><a href="#tarifs">Tarifs</a><a href="/app/">Votre web app<span class="nouv">Nouveau</span></a><a href="#contact" class="mobile">Contact</a></nav>
+ <nav id="nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#reference">Référence</a><a href="#mois">Accompagnement</a><a href="#tarifs">Tarifs</a><a href="/app/">Votre web app<span class="nouv">Nouveau</span></a><a href="/expertises/" class="mobile">Nos experts</a><a href="#contact" class="mobile">Contact</a></nav>
  <div class="tools"><a class="lang" href="/en/" hreflang="en-US" aria-label="English version"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> EN</a><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Prendre rendez-vous</a><button type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" id="toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div></div></div>
 <!-- CARTE 1 · OUVERTURE ET FILM -->
-<section class="hero" aria-label="BNFConsulting" data-scene="0">
+<section class="hero" data-v="accueil" aria-label="BNFConsulting" data-scene="0">
     <div class="panorama" aria-hidden="true">
       <div class="landscape current"><picture class="scenery"><source media="(max-width:680px)" srcset="/public/cartes/alp-mobile.webp"><img fetchpriority="high" src="/public/cartes/21.webp" alt=""></picture></div>
       <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/altitude.mp4" poster="/public/cartes/city.jpg"></video></div>
@@ -161,7 +166,7 @@ section[data-sec="man"]>div{height:100svh!important}
     </div>
   </section>
   <dialog id="film" aria-label="Film BNF"><button type="button" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><video controls playsinline preload="none" src="/public/cartes/bnf.mp4" aria-describedby="film-caption"></video><p id="film-caption">Film sans son · De la ville dans les nuages aux tables de Layotte, vues aériennes et visites en immersion.</p></dialog>
-<button class="motionSwitch" type="button" aria-label="Mettre les animations en pause" title="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
+<button class="motionSwitch" data-v="accueil" type="button" aria-label="Mettre les animations en pause" title="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
 </div>
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px)">
@@ -181,8 +186,24 @@ section[data-sec="man"]>div{height:100svh!important}
 <nav class="mnav" id="mnav-h" aria-label="Menu"><a href="#services">Services</a><a href="#reference">Référence</a><a href="#mois">Accompagnement</a><a href="#tarifs">Tarifs</a><a href="/app/">Votre web app <span class="nv-pill">Nouveau</span></a><a class="mnav-cta" href="https://calendar.app.google/owbWjVDz11BNwd2V6">Prendre rendez-vous</a></nav>
 </header>
 
+<!-- ECRANS APP (telephone et tablette) -->
+<section class="acces" data-v="accueil" aria-label="Par où commencer ?"><div><h2>Par où commencer ?</h2><div class="actions4"><a class="tuile" href="#services" data-ouvre="formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>Formation IA</b><small>Former vos équipes</small></span></a><a class="tuile" href="#services" data-ouvre="visibilite"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5M11 8.500v5"/></svg></span><span><b>Visibilité</b><small>Être trouvé par vos clients</small></span></a><a class="tuile" href="#services" data-ouvre="outils"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Outils sur mesure</b><small>Gagner du temps</small></span></a><a class="tuile" href="#nouveau-app"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/></svg></span><span><b>Web app</b><small>Votre site en mieux</small></span></a></div></div></section>
+<section class="ecran" data-v="services" aria-label="Services"><div>
+<div class="seg" role="tablist" aria-label="Services ou web app"><button type="button" role="tab" id="seg-s" data-seg="services" aria-controls="pan-s" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</button><button type="button" role="tab" id="seg-a" data-seg="app" aria-controls="pan-a" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/></svg>Web app</button></div>
+<div id="pan-s" role="tabpanel" aria-labelledby="seg-s"><h2>Que voulez-vous améliorer ?</h2><div class="cartes">
+<details class="carte" id="carte-formation"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>Formation IA</b><small>Vos équipes s'en servent dès le lendemain.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Des cas tirés de votre quotidien</li><li>Des modèles prêts à réutiliser</li><li>Un suivi un mois après</li></ul><p class="prix">Inclus dans l'Accompagnement IA, à <strong>430 €/mois</strong>.</p><div class="duo"><a class="bouton" href="#contact">En parler</a><a class="bouton clair" href="#autres">Voir les prix</a></div></div></details>
+<details class="carte" id="carte-visibilite"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5M11 8.500v5"/></svg></span><span><b>Visibilité</b><small>Soyez la réponse que donne l'IA.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Fiche Google et avis remis en ordre</li><li>Un site que les IA savent lire</li><li>Des contenus qui répondent aux vraies questions</li></ul><p class="prix">Inclus dans le Pack Complet avec FLOW, à partir de <strong>850 €/mois</strong>.</p><div class="duo"><a class="bouton" href="#contact">En parler</a><a class="bouton clair" href="#autres">Voir les prix</a></div></div></details>
+<details class="carte" id="carte-outils"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Outils sur mesure</b><small>Grandir avec l'IA, en sécurité.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Un assistant qui connaît votre entreprise</li><li>Les tâches répétitives automatisées</li><li>Des règles d'usage écrites pour vos équipes</li></ul><p class="prix">Un assistant IA dès <strong>150 €/mois</strong>. Projet plus large : sur devis.</p><div class="duo"><a class="bouton" href="#contact">En parler</a><a class="bouton clair" href="#autres">Voir les prix</a></div></div></details>
+</div></div>
+<div id="pan-a" role="tabpanel" aria-labelledby="seg-a" hidden><div class="tel"><div class="scene"><div><div class="eventail" role="img" aria-label="Trois écrans de la web app de La Maison Blanche"><div class="ph" aria-hidden="true"><div class="scr mb mbA"><div class="body"><div class="neon"><i></i><b>Our little Secret</b></div><div class="hd"><span class="lg">MB</span><span><b>La Maison Blanche</b><br>Le Club · La Cantina</span><span class="p">Jeux</span><span class="q">Nuit</span></div><div class="foot"><small>LA NUIT</small><h4>Et quand la nuit tombe, on finit au Club.</h4><p>Privatisé, rien que pour vos invités.</p><span class="b1">Réserver en 3 gestes</span><span class="b2">Découvrir le lieu</span><div class="ask">Une question ? Cyrille vous répond</div></div></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div style="font-size:3cqw;color:#9a8678">Bonsoir Julie</div><div class="serif" style="font-size:8cqw">On fête quoi ?</div><div class="st"><div><i style="background:url(/public/photos/app/maison-blanche-terrasse.jpg) center/cover"></i>Le jour</div><div><i style="background:linear-gradient(135deg,#2b1640,#c2149e)"></i>La nuit</div><div><i style="background:linear-gradient(135deg,#ff4fd8,#5a0d48)"></i>Le Club</div><div><i style="background:url(/public/photos/app/maison-blanche-salle.jpg) center/cover"></i>Cantina</div><div><i style="background:linear-gradient(135deg,#d9b48f,#6e1f2e)"></i>Le salon</div></div><div class="gift"><i>🎁</i><div><b>Votre cadeau de bienvenue</b>Offert à votre première venue</div></div><div class="lab">JE RÉSERVE POUR</div><div class="mc"><span>Une fête</span><span>Un dîner privé</span><span>Un séminaire</span></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-salle.jpg)"><div><b>La Maison Blanche</b><small>Fêtes, dîners privés, séminaires · le Club</small></div></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-terrasse.jpg)"><div><b>La Cantina</b><small>Une table, à emporter, plateaux bureau</small></div></div></div><div class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class=""><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div class="serif" style="font-size:8cqw">Mes demandes</div><div class="host"><div class="r"><i></i><div><b>Cyrille</b>Votre contact à La Maison Blanche. Répond en général sous 1 h.</div></div><div class="bt"><span>Appeler</span><span>Écrire</span></div></div><div class="req"><div class="t"><b>Fête · 40 personnes</b><span>Devis prêt</span></div><small>Samedi 19 décembre, le soir</small><ul class="tl"><li><span class="ck">✓</span>Demande envoyée<em>15 h 42</em></li><li><span class="ck">✓</span>Vue par Cyrille<em>15 h 50</em></li><li><span class="ck">✓</span>Devis envoyé<em>17 h 10</em></li><li class="no"><span class="ck"></span>Date confirmée</li></ul><div class="cta">Voir le devis et bloquer la date</div></div><div class="lab">NOTIFICATIONS</div><div class="nt"><i></i>Cyrille vous a envoyé votre devis</div><div class="nt"><i></i>Votre cadeau de bienvenue est actif</div></div><div class="tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div></div><p class="leg"><b>La Maison Blanche</b><span>Restaurant · club</span></p></div></div><div class="scene suite"><div><div class="eventail"><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot pl" data-pl style="background:#0b1416"><img class="in" src="/public/photos/app/frame/fe-logo.jpg" alt="Animation du logo Frame Events"><img class="sl" src="/public/photos/app/frame/fe-carte.jpg" alt="Frame Events, la carte avec un événement" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"></div></div><p class="leg"><b>Frame Events</b><span>Les sorties du soir, sur une carte</span></p></div></div></div><div class="carte encart"><a class="nv-stage" href="/app/" aria-label="Découvrir la web app de La Maison Blanche"><div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · maintenant</small>Nouvelle demande : privatisation pour 40 personnes.</div></div><div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)"><div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div><div class="nv-ft"><b>Réserver en 3 gestes</b><span>Découvrir le lieu</span></div></div></div></a><div class="wa-corps"><h2>Votre site, reconfiguré en web&nbsp;app.</h2><ul><li>Rien à télécharger : un lien ou un QR code suffit</li><li>Réservations et demandes rangées, un espace pour tout modifier</li><li>Livrée en trois semaines, sans rien de technique à faire</li></ul><p class="prix">À partir de <strong>1 490 €</strong> ou <strong>149 €/mois</strong>.</p><div class="duo"><a class="bouton" href="/app/">Découvrir</a><a class="bouton clair" href="/app/#contact">Être rappelé</a></div></div></div></div>
+<div class="autres" id="autres"><h2>Découvrir nos autres prestations</h2><div class="cartes"><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>Assistant IA</b><span class="val">150 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Un assistant pour une tâche : devis, relances ou réponses clients</li><li>Vous l'utilisez par message ou vocal</li><li>Réglages et maintenance compris</li></ul><p class="prix">Votre assistant IA. On le crée pour vous et avec vous.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>Accompagnement IA</b><span class="val"><s>500 €</s>430 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Diagnostic de vos tâches et de vos outils</li><li>Mise en place des assistants IA</li><li>Formation de votre équipe</li><li>Point mensuel et relevé du temps gagné</li></ul><p class="prix">Prix de lancement pour les 10 premiers clients.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span><b>Pack Complet avec <img src="/public/photos/v2/flow.png" alt="FLOW" width="336" height="87" loading="lazy"></b><span class="val">À partir de 850 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Tout l'Accompagnement IA</li><li>Outil sur mesure : réservation, location de salle, devis automatiques validés sur votre téléphone</li><li>Avis Google et visibilité sur Google et ChatGPT</li><li>Réseaux sociaux : un tournage photo, vidéo et drone par mois</li><li>Publicité pilotée chaque mois (budget pub en plus)</li></ul><p class="prix">2 mois de test, puis 1 500 €/mois.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Sur mesure</b><span class="val">Sur devis</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p class="prix">Un projet plus large ? On le chiffre ensemble.</p><a class="bouton" href="#contact">Demander un devis</a></div></details></div></div>
+</div></section>
+<section class="ecran" data-v="contact" aria-label="Contact"><div><h2>Comment préférez-vous échanger ?</h2><div class="actions4"><a class="tuile" href="tel:+33668147915"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4z"/></svg></span><span><b>Appeler</b><small>06 68 14 79 15</small></span></a><a class="tuile" href="https://wa.me/33668147915" target="_blank" rel="noopener noreferrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>WhatsApp</b><small>Écrire un message</small></span></a><a class="tuile" href="mailto:contact@bnf-consulting.fr"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg></span><span><b>Email</b><small>Nous écrire</small></span></a><a class="tuile fort" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer" data-event="calendar"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4m8-4v4M3.500 10h17"/></svg></span><span><b>Rendez-vous</b><small>20 minutes, offert</small></span></a></div>
+<form class="fiche" action="https://formspree.io/f/mbdaboon" method="POST" data-envoi><h3>Décrivez votre projet</h3><fieldset><legend>Votre sujet</legend><label class="puce"><input type="radio" name="sujet" value="Formation IA"><span>Formation IA</span></label><label class="puce"><input type="radio" name="sujet" value="Visibilité"><span>Visibilité</span></label><label class="puce"><input type="radio" name="sujet" value="Outils"><span>Outils</span></label><label class="puce"><input type="radio" name="sujet" value="Web app"><span>Web app</span></label><label class="puce"><input type="radio" name="sujet" value="Autre"><span>Autre</span></label></fieldset><label class="ch">Nom complet<input name="nom" type="text" required autocomplete="name"></label><label class="ch">Email<input name="email" type="email" required autocomplete="email"></label><label class="ch">Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel"></label><label class="ch">Votre objectif, en quelques mots<textarea name="message" rows="3" required></textarea></label><button class="bouton" type="submit">Envoyer</button><p class="etat" role="status"></p></form>
+<p class="lieu">Yvelines · Île-de-France · partout en France sur demande</p></div></section>
+<!-- FIN ECRANS APP -->
 <!-- NOUVEAU : Votre app -->
-<section id="nouveau-app" style="background:#FFFFFF;position:relative;overflow:hidden">
+<section id="nouveau-app" data-v="pc" style="background:#FFFFFF;position:relative;overflow:hidden">
 <div style="max-width:1280px;margin:0 auto;padding:110px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:64px">
 <div data-rv="1" style="flex:1.1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <div class="kick" style="display:flex;align-items:center;gap:12px;color:#2F6F75"><span class="nv-pill">Nouveau</span>Votre web app</div>
@@ -208,7 +229,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- NOTRE REGARD : mots qui s'allument -->
-<section data-sec="man" style="height: 220vh; background: #FFFFFF">
+<section data-sec="man" data-v="accueil" style="height: 220vh; background: #FFFFFF">
 <div style="position: sticky; top: 0; height: 100vh; display: flex; align-items: center">
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 32px">
 <div class="kick" style="color: #2F6F75; margin-bottom: 28px">Notre regard</div>
@@ -218,7 +239,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- SERVICES : panneaux empilés -->
-<section id="presentation-video" style="background:#f4f5f3;padding:clamp(80px,12vh,140px) clamp(20px,4vw,56px)">
+<section id="presentation-video" data-v="accueil" style="background:#f4f5f3;padding:clamp(80px,12vh,140px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,5vh,56px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
@@ -262,7 +283,7 @@ section[data-sec="man"]>div{height:100svh!important}
 })();
 </script>
 
-<section id="services" style="background: #FFFFFF">
+<section id="services" data-v="pc" style="background: #FFFFFF">
 <div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px" data-rv="1">
 <div class="kick" style="color: #2F6F75; margin-bottom: 20px">Nos services</div>
 <h2 style="margin: 0; font-size: clamp(36px, 4.6vw, 68px); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 900px">L'IA au service de votre entreprise. <span class="it" style="color: #2F6F75">Trois façons de commencer.</span></h2>
@@ -346,7 +367,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- BANDE PHOTOS AU SCROLL -->
-<section data-sec="strip" style="background: #FFFFFF; position: relative; z-index: 2; overflow: hidden; padding: 100px 0 120px">
+<section data-sec="strip" data-v="accueil" style="background: #FFFFFF; position: relative; z-index: 2; overflow: hidden; padding: 100px 0 120px">
 <div data-rv="1" style="max-width: 1280px; margin: 0 auto 56px; padding: 0 32px">
 <div class="kick" style="color: #2F6F75; margin-bottom: 20px">Sur le terrain</div>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 860px">Des lieux qui méritent <span class="it" style="color: #2F6F75">d'être vus.</span></h2>
@@ -363,7 +384,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- REFERENCE -->
-<section id="reference" style="background: #F3F8F8; position: relative; z-index: 2">
+<section id="reference" data-v="accueil" style="background: #F3F8F8; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
 <div class="rideau zoom" data-rv="1" style="flex: 1 1 420px; min-width: 0; border-radius: 28px; aspect-ratio: 4 / 5; max-height: 720px"><img src="/public/photos/v2/domaine.jpg" loading="lazy" decoding="async" data-img="domaine" alt="Un domaine vu du ciel, entouré de bois et de champs" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div data-rv="2" style="flex: 1.1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -376,7 +397,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- TERRAINS -->
-<section style="background: #FFFFFF; position: relative; z-index: 2">
+<section data-v="accueil" style="background: #FFFFFF; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px">
 <div data-rv="1" style="margin-bottom: 48px">
 <div class="kick" style="color: #2F6F75; margin-bottom: 20px">Nos terrains</div>
@@ -385,20 +406,20 @@ section[data-sec="man"]>div{height:100svh!important}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
 <div data-rv="1" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/propriete.jpg" loading="lazy" decoding="async" data-img="propriete" alt="Maison en pierre et son jardin" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Propriétés d'exception</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Valoriser chaque bien et attirer les bons acquéreurs.</div></div>
 <div data-rv="2" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/treille.jpg" loading="lazy" decoding="async" data-img="treille" alt="Table dressée sous une treille" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Hôtels et restaurants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Remplir la salle en semaine comme le samedi.</div></div>
-<div data-rv="3" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/terrasse.jpg" loading="lazy" decoding="async" data-img="terrasse" alt="Terrasse ombragée d'un restaurant" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">PME et indépendants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Gagner du temps et des clients, sans tout changer.</div></div>
+<div data-rv="3" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/immeubles-verre.jpg" loading="lazy" decoding="async" data-img="immeubles" alt="Immeubles de bureaux en verre, vus du sol" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">PME et indépendants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Gagner du temps et des clients, sans tout changer.</div></div>
 </div>
 </div>
 </section>
 
 <!-- VOTRE MOIS -->
-<section id="cas" style="background:#e3ecec;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<section id="cas" data-v="accueil" style="background:#e3ecec;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,8vh,88px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px">
         <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#33676d"><span style="width:40px;height:1px;background:#33676d;display:block"></span>Études de cas</div>
         <h2 style="margin:0;font-size:clamp(36px,5vw,76px);font-weight:500;letter-spacing:-.04em;line-height:1;color:#13292b">
-          <span data-reveal="mask" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Des situations réelles,</span></span>
-          <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#33676d">des résultats concrets.</span></span>
+          <span data-reveal="mask" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Trois lieux,</span></span>
+          <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#33676d">trois projets.</span></span>
         </h2>
       </div>
     </div>
@@ -419,10 +440,11 @@ section[data-sec="man"]>div{height:100svh!important}
   </div>
 </section>
 <style>
+.cas-link{text-decoration:none}
 .cas-link:hover .cas-img{transform:translateY(-6px);box-shadow:0 1px 0 rgba(19,41,43,.06), 0 40px 70px -30px rgba(19,41,43,.4)}
 </style>
 
-<section id="mois" data-sec="mois" style="background: #F3F8F8; position: relative; z-index: 2">
+<section id="mois" data-v="accueil" data-sec="mois" style="background: #F3F8F8; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px">
 <div data-rv="1" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 64px">
 <div>
@@ -443,7 +465,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- TARIFS -->
-<section id="experts" style="position:relative;overflow:hidden;background:#0d1d1f;color:#fff;padding:clamp(120px,20vh,220px) clamp(20px,4vw,56px)">
+<section id="experts" data-v="accueil" style="position:relative;overflow:hidden;background:#0d1d1f;color:#fff;padding:clamp(120px,20vh,220px) clamp(20px,4vw,56px)">
   <div style="position:absolute;inset:0;overflow:hidden">
     <img data-speed="-0.18" src="/public/photos/best-3.jpg" alt="" style="position:absolute;left:0;top:-20%;width:100%;height:140%;object-fit:cover;opacity:.32;will-change:transform">
   </div>
@@ -477,12 +499,11 @@ section[data-sec="man"]>div{height:100svh!important}
   </div>
 </section>
 
-<section id="tarifs" style="background: #FFFFFF; position: relative; z-index: 2">
+<section id="tarifs" data-v="pc" style="background: #FFFFFF; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px">
 <div data-rv="1" style="margin-bottom: 56px; text-align: center; display: flex; flex-direction: column; align-items: center">
 <div class="kick" style="color: #2F6F75; margin-bottom: 20px">Tarifs</div>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 820px">Un prix clair, <span class="it" style="color: #2F6F75">dès le départ.</span></h2>
-<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6; color: #3F5B5F; font-weight: 300; max-width: 560px">Choisissez le niveau qui vous convient. Vous savez ce que vous payez, et ce que vous recevez.</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 820px">Découvrir <span class="it" style="color: #2F6F75">nos autres prestations.</span></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
 
@@ -532,7 +553,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- CONTACT -->
-<section id="faq" style="background:#F3F8F8;position:relative;z-index:2">
+<section id="faq" data-v="accueil" style="background:#F3F8F8;position:relative;z-index:2">
 <div style="max-width:1100px;margin:0 auto;padding:110px 24px">
 <div data-rv class="kick" style="color:#2F6F75;margin-bottom:18px">Questions fréquentes</div>
 <h2 data-rv style="margin:0 0 40px;font-size:clamp(34px,4.6vw,56px);font-weight:500;line-height:1.08;letter-spacing:-.02em">Ce que les dirigeants <span class="it" style="color:#2F6F75">nous demandent.</span></h2>
@@ -543,9 +564,9 @@ section[data-sec="man"]>div{height:100svh!important}
 
 <div class="dc">
 <!-- CARTE 2 · PREMIER ÉCHANGE -->
-<section class="end" id="contact"><div class="wrap"><div class="eyebrow">Premier échange</div><h2>Quelle est votre <em>prochaine décision ?</em></h2><p>En 20 minutes, faisons le point sur votre situation et la première action à envisager.</p><div class="actions"><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Prendre rendez-vous</a><a href="#demande" class="textlink">Décrire mon projet</a></div></div></section>
+<section class="end" id="contact" data-v="pc"><div class="wrap"><div class="eyebrow">Premier échange</div><h2>Quelle est votre <em>prochaine décision ?</em></h2><p>En 20 minutes, faisons le point sur votre situation et la première action à envisager.</p><div class="actions"><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Prendre rendez-vous</a><a href="#demande" class="textlink">Décrire mon projet</a></div></div></section>
 </div>
-<section id="demande" style="background: #FFFFFF; position: relative; z-index: 2">
+<section id="demande" data-v="pc" style="background: #FFFFFF; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px">
 <div data-rv="1" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <div class="kick" style="color: #2F6F75">Par écrit</div>
@@ -556,7 +577,7 @@ section[data-sec="man"]>div{height:100svh!important}
 <span style="color: #3F5B5F; font-weight: 300; font-size: 16px">Yvelines · Île-de-France · partout en France sur demande</span>
 </div>
 </div>
-<form action="https://formspree.io/f/mbdaboon" method="POST" data-rv="2" style="flex: 1 1 420px; min-width: 0; background: #F3F8F8; border-radius: 28px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<form action="https://formspree.io/f/mbdaboon" method="POST" data-envoi data-rv="2" style="flex: 1 1 420px; min-width: 0; background: #F3F8F8; border-radius: 28px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="v2-nom" style="font-size: 15px; font-weight: 500">Nom complet</label><input id="v2-nom" name="nom" class="champ" required type="text" autocomplete="name"></div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px"><label for="v2-mail" style="font-size: 15px; font-weight: 500">Email</label><input id="v2-mail" name="email" class="champ" required type="email" autocomplete="email"></div>
@@ -564,6 +585,7 @@ section[data-sec="man"]>div{height:100svh!important}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="v2-besoin" style="font-size: 15px; font-weight: 500">Votre objectif, en quelques mots</label><textarea id="v2-besoin" name="message" class="champ" rows="4" style="resize: vertical"></textarea></div>
 <button type="submit" class="btn" style="font: inherit; font-size: 17px; font-weight: 500; cursor: pointer; background: #12383D; color: #FFFFFF; border: none; padding: 18px 32px; align-self: flex-start">Envoyer ma demande<svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14"><path d="M1 7h19M14 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<p class="etat-pc" role="status"></p>
 </form>
 </div>
 </section>
@@ -598,7 +620,7 @@ section[data-sec="man"]>div{height:100svh!important}
   els.forEach(function(el){var m=el.dataset.reveal==='mask',d=+(el.dataset.delay||0),t=m?el.firstElementChild:el;if(!t)return;
     t.style.transition='opacity 1s '+ease+' '+d+'ms, transform 1.4s '+ease+' '+d+'ms';
     if(m)t.style.transform='translateY(110%)';else{t.style.opacity='0';t.style.transform='translateY(40px)';}io.observe(el);});
-  var sp=[].slice.call(document.querySelectorAll('[data-speed]'));
+  var sp=matchMedia('(max-width:960px)').matches?[]:[].slice.call(document.querySelectorAll('[data-speed]'));
   (function tick(){requestAnimationFrame(tick);var vh=innerHeight;sp.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;el.style.transform='translate3d(0,'+((r.top+r.height/2-vh/2)*(+el.dataset.speed))+'px,0)';});})();
 })();
 </script>
@@ -640,10 +662,12 @@ mesure();
 })();
 </script>
 <script>
-(function(){var s=document.querySelector('.nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
+(function(){var s=document.querySelector('#nouveau-app .nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
 function u(){tk=0;var r=s.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));s.style.setProperty('--p',p.toFixed(3));}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
 </script>
 <script>(function(){var H=document.querySelector('header'),B=H&&H.querySelector('.mn-h');if(!B)return;function set(o){H.classList.toggle('open',o);B.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)}B.addEventListener('click',function(e){e.stopPropagation();set(!H.classList.contains('open'))});H.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});document.addEventListener('click',function(e){if(!H.contains(e.target))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:1061px)').addEventListener('change',function(){set(false)})})();</script>
+<nav class="onglets" aria-label="Accès rapide"><a href="/" data-onglet="accueil" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="#services" data-onglet="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</a><a href="/expertises/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.3a3.4 3.4 0 0 1 0 6.4M17.5 14.9c2.1.7 3.5 2.5 3.5 5.1"/></svg>Experts</a><a href="#contact" data-onglet="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg>Contact</a></nav>
+<script src="/public/onglets/onglets.js?v=3" defer></script>
 </body>
 </html>

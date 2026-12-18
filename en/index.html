@@ -10,7 +10,7 @@
       gtag('config', 'G-SS92XFM5CQ');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>BNFConsulting — The firm that coordinates the expertise behind your growth</title>
@@ -113,7 +113,7 @@
 .nv-hero{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;max-width:100%;box-sizing:border-box;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:10px 18px 10px 10px;color:#fff;text-decoration:none;font-size:14px;line-height:1.3;margin-bottom:calc(-1 * clamp(8px,2vh,24px))}
 .nv-hero:hover{background:rgba(255,255,255,.22)}.nv-hero b{font-weight:600}
 @media (max-width:860px){.nv-hero{border-radius:18px;font-size:13px}}
-@media (max-width:400px){.nv-long{display:none}#top{min-height:700px!important}}
+@media (max-width:400px){.nv-long{display:none}}
     </style>
 <style id="en-bar">
 /* barre fixe : taille et couleur constantes */
@@ -122,16 +122,21 @@ html{scroll-padding-top:72px}
 #burgerBtn{position:static!important;width:44px!important;height:44px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-right:-8px}
 </style>
 <link rel="preload" as="font" href="/public/cartes/regular.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/public/cartes/cartes.css?v=1">
-<script src="/public/cartes/cartes.js?v=1" defer></script>
+<link rel="stylesheet" href="/public/cartes/cartes.css?v=3">
+<script>window.bnfVue=function(h){h=(h||'').slice(1);return{services:'services','nouveau-app':'services',tarifs:'services',formules:'services',autres:'services',contact:'contact',demande:'contact'}[h]||'accueil'};document.documentElement.dataset.vue=bnfVue(location.hash)</script>
+<link rel="stylesheet" href="/public/onglets/onglets.css?v=3">
+<link rel="stylesheet" href="/public/onglets/ecrans.css?v=3">
+<link rel="stylesheet" href="/public/onglets/telephones.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Yellowtail&display=swap" media="print" onload="this.media='all'">
+<script src="/public/cartes/cartes.js?v=3" defer></script>
 </head>
 <body>
 <div class="dc" id="top">
 <div class="dchead"><div class="wrap bar"><a href="#top" class="brand"><img src="/public/cartes/85.png" alt="BNFConsulting"></a>
- <nav id="nav" aria-label="Main menu"><a href="#approche">Approach</a><a href="#methode">Method</a><a href="#formules">Packages</a><a href="/en/app/">Your web app<span class="nouv">New</span></a><a href="#cas">Case studies</a><a href="#contact" class="mobile">Contact</a></nav>
+ <nav id="nav" aria-label="Main menu"><a href="#approche">Approach</a><a href="#methode">Method</a><a href="#formules">Packages</a><a href="/en/app/">Your web app<span class="nouv">New</span></a><a href="#cas">Case studies</a><a href="#domaines" class="mobile">Sectors</a><a href="/en/expertises/" class="mobile">Our experts</a><a href="/en/articles/" class="mobile">Articles</a><a href="#contact" class="mobile">Contact</a></nav>
  <div class="tools"><a class="lang" href="/" hreflang="fr" aria-label="Version française"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> FR</a><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a call</a><button type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" id="toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div></div></div>
 <!-- CARTE 1 · OUVERTURE ET FILM -->
-<section class="hero" aria-label="BNFConsulting" data-scene="0">
+<section class="hero" data-v="accueil" aria-label="BNFConsulting" data-scene="0">
     <div class="panorama" aria-hidden="true">
       <div class="landscape current"><picture class="scenery"><source media="(max-width:680px)" srcset="/public/cartes/alp-mobile.webp"><img fetchpriority="high" src="/public/cartes/21.webp" alt=""></picture></div>
       <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/altitude.mp4" poster="/public/cartes/city.jpg"></video></div>
@@ -149,7 +154,7 @@ html{scroll-padding-top:72px}
     </div>
   </section>
   <dialog id="film" aria-label="BNF film"><button type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><video controls playsinline preload="none" src="/public/cartes/bnf.mp4" aria-describedby="film-caption"></video><p id="film-caption">Silent reel · A city in the clouds, architectural details, and a visit to Layotte’s terrace.</p></dialog>
-<button class="motionSwitch" type="button" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
+<button class="motionSwitch" data-v="accueil" type="button" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
 </div>
 
 
@@ -192,8 +197,24 @@ html{scroll-padding-top:72px}
   </div>
 </div>
 
+<!-- ECRANS APP (telephone et tablette) -->
+<section class="acces" data-v="accueil" aria-label="Where to start?"><div><h2>Where to start?</h2><div class="actions4"><a class="tuile" href="#services" data-ouvre="formation"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>AI training</b><small>Train your team</small></span></a><a class="tuile" href="#services" data-ouvre="visibilite"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5M11 8.500v5"/></svg></span><span><b>Visibility</b><small>Be found by customers</small></span></a><a class="tuile" href="#services" data-ouvre="outils"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Custom tools</b><small>Save time</small></span></a><a class="tuile" href="#nouveau-app"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/></svg></span><span><b>Web app</b><small>Your website, only better</small></span></a></div></div></section>
+<section class="ecran" id="services" data-v="services" aria-label="Services"><div>
+<div class="seg" role="tablist" aria-label="Services or web app"><button type="button" role="tab" id="seg-s" data-seg="services" aria-controls="pan-s" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</button><button type="button" role="tab" id="seg-a" data-seg="app" aria-controls="pan-a" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/></svg>Web app</button></div>
+<div id="pan-s" role="tabpanel" aria-labelledby="seg-s"><h2>What would you like to improve?</h2><div class="cartes">
+<details class="carte" id="carte-formation"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>AI training</b><small>Your team puts it to use the next day.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Cases drawn from your daily work</li><li>Templates ready to reuse</li><li>A follow-up one month later</li></ul><p class="prix">Included in AI Support, at <strong>€430/month</strong>.</p><div class="duo"><a class="bouton" href="#contact">Let’s talk</a><a class="bouton clair" href="#autres">See prices</a></div></div></details>
+<details class="carte" id="carte-visibilite"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5M11 8.500v5"/></svg></span><span><b>Visibility</b><small>Be the answer AI gives.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Google listing and reviews put in order</li><li>A website AI can read</li><li>Content that answers real questions</li></ul><p class="prix">Included in the Complete Pack with FLOW, from <strong>€850/month</strong>.</p><div class="duo"><a class="bouton" href="#contact">Let’s talk</a><a class="bouton clair" href="#autres">See prices</a></div></div></details>
+<details class="carte" id="carte-outils"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Custom tools</b><small>Grow with AI, safely.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>An assistant that knows your business</li><li>Repetitive tasks automated</li><li>Written rules of use for your team</li></ul><p class="prix">An AI assistant from <strong>€150/month</strong>. Larger projects: on quote.</p><div class="duo"><a class="bouton" href="#contact">Let’s talk</a><a class="bouton clair" href="#autres">See prices</a></div></div></details>
+</div></div>
+<div id="pan-a" role="tabpanel" aria-labelledby="seg-a" hidden><div class="tel"><div class="scene"><div><div class="eventail" role="img" aria-label="Three screens from La Maison Blanche web app"><div class="ph" aria-hidden="true"><div class="scr mb mbA"><div class="body"><div class="neon"><i></i><b>Our little Secret</b></div><div class="hd"><span class="lg">MB</span><span><b>La Maison Blanche</b><br>Le Club · La Cantina</span><span class="p">Jeux</span><span class="q">Nuit</span></div><div class="foot"><small>LA NUIT</small><h4>Et quand la nuit tombe, on finit au Club.</h4><p>Privatisé, rien que pour vos invités.</p><span class="b1">Réserver en 3 gestes</span><span class="b2">Découvrir le lieu</span><div class="ask">Une question ? Cyrille vous répond</div></div></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div style="font-size:3cqw;color:#9a8678">Bonsoir Julie</div><div class="serif" style="font-size:8cqw">On fête quoi ?</div><div class="st"><div><i style="background:url(/public/photos/app/maison-blanche-terrasse.jpg) center/cover"></i>Le jour</div><div><i style="background:linear-gradient(135deg,#2b1640,#c2149e)"></i>La nuit</div><div><i style="background:linear-gradient(135deg,#ff4fd8,#5a0d48)"></i>Le Club</div><div><i style="background:url(/public/photos/app/maison-blanche-salle.jpg) center/cover"></i>Cantina</div><div><i style="background:linear-gradient(135deg,#d9b48f,#6e1f2e)"></i>Le salon</div></div><div class="gift"><i>🎁</i><div><b>Votre cadeau de bienvenue</b>Offert à votre première venue</div></div><div class="lab">JE RÉSERVE POUR</div><div class="mc"><span>Une fête</span><span>Un dîner privé</span><span>Un séminaire</span></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-salle.jpg)"><div><b>La Maison Blanche</b><small>Fêtes, dîners privés, séminaires · le Club</small></div></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-terrasse.jpg)"><div><b>La Cantina</b><small>Une table, à emporter, plateaux bureau</small></div></div></div><div class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class=""><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div class="serif" style="font-size:8cqw">Mes demandes</div><div class="host"><div class="r"><i></i><div><b>Cyrille</b>Votre contact à La Maison Blanche. Répond en général sous 1 h.</div></div><div class="bt"><span>Appeler</span><span>Écrire</span></div></div><div class="req"><div class="t"><b>Fête · 40 personnes</b><span>Devis prêt</span></div><small>Samedi 19 décembre, le soir</small><ul class="tl"><li><span class="ck">✓</span>Demande envoyée<em>15 h 42</em></li><li><span class="ck">✓</span>Vue par Cyrille<em>15 h 50</em></li><li><span class="ck">✓</span>Devis envoyé<em>17 h 10</em></li><li class="no"><span class="ck"></span>Date confirmée</li></ul><div class="cta">Voir le devis et bloquer la date</div></div><div class="lab">NOTIFICATIONS</div><div class="nt"><i></i>Cyrille vous a envoyé votre devis</div><div class="nt"><i></i>Votre cadeau de bienvenue est actif</div></div><div class="tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div></div><p class="leg"><b>La Maison Blanche</b><span>Restaurant · club</span></p></div></div><div class="scene suite"><div><div class="eventail"><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, the map around you" loading="lazy"></div><div class="ph shot pl" data-pl style="background:#0b1416"><img class="in" src="/public/photos/app/frame/fe-logo.jpg" alt="Frame Events logo animation"><img class="sl" src="/public/photos/app/frame/fe-carte.jpg" alt="Frame Events, the map with an event" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, a two-step evening" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, the map around you" loading="lazy"></div><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, a two-step evening" loading="lazy"></div></div><p class="leg"><b>Frame Events</b><span>Going out tonight, on one map</span></p></div></div></div><div class="carte encart"><a class="nv-stage" href="/en/app/" aria-label="Discover La Maison Blanche web app"><div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · now</small>New request: private hire for 40 guests.</div></div><div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)"><div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div><div class="nv-ft"><b>Book in 3 taps</b><span>Discover the venue</span></div></div></div></a><div class="wa-corps"><h2>Your website, rebuilt as a web&nbsp;app.</h2><ul><li>Nothing to download: a link or a QR code is enough</li><li>Requests sorted, a space to edit everything</li><li>Delivered in three weeks, nothing technical for you to do</li></ul><p class="prix">From <strong>€1,490</strong> or <strong>€149/month</strong>.</p><div class="duo"><a class="bouton" href="/en/app/">Discover</a><a class="bouton clair" href="/en/app/#contact">Get a call back</a></div></div></div></div>
+<div class="autres" id="autres"><h2>Discover our other services</h2><div class="cartes"><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>AI assistant</b><span class="val">€150/month</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>One assistant for one task: quotes, reminders or customer replies</li><li>You use it by message or voice</li><li>Setup and maintenance included</li></ul><p class="prix">Your AI assistant. We build it for you and with you.</p><a class="bouton" href="#contact">Let’s talk</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>AI Support</b><span class="val"><s>€500</s>€430/month</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Review of your tasks and tools</li><li>AI assistants set up</li><li>Training for your team</li><li>Monthly review and time saved</li></ul><p class="prix">Launch price for the first 10 customers.</p><a class="bouton" href="#contact">Let’s talk</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span><b>Complete Pack with <img src="/public/photos/v2/flow.png" alt="FLOW" width="336" height="87" loading="lazy"></b><span class="val">From €850/month</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Everything in AI Support</li><li>Custom tool: bookings, venue hire, automatic quotes you approve on your phone</li><li>Google reviews and visibility on Google and ChatGPT</li><li>Social media: one photo, video and drone shoot per month</li><li>Advertising managed every month (ad budget not included)</li></ul><p class="prix">2-month trial, then €1,500/month.</p><a class="bouton" href="#contact">Let’s talk</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Custom</b><span class="val">On quote</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p class="prix">A larger project? We price it together.</p><a class="bouton" href="#contact">Ask for a quote</a></div></details></div></div>
+</div></section>
+<section class="ecran" data-v="contact" aria-label="Contact"><div><h2>How would you like to talk?</h2><div class="actions4"><a class="tuile" href="tel:+33668147915"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4z"/></svg></span><span><b>Call</b><small>+33 6 68 14 79 15</small></span></a><a class="tuile" href="https://wa.me/33668147915" target="_blank" rel="noopener noreferrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>WhatsApp</b><small>Send a message</small></span></a><a class="tuile" href="mailto:contact@bnf-consulting.fr"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg></span><span><b>Email</b><small>Write to us</small></span></a><a class="tuile fort" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer" data-event="calendar"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4m8-4v4M3.500 10h17"/></svg></span><span><b>Book a call</b><small>20 minutes, free</small></span></a></div>
+<form class="fiche" action="https://formspree.io/f/mbdaboon" method="POST" data-envoi><h3>Tell us about your project</h3><fieldset><legend>Your topic</legend><label class="puce"><input type="radio" name="sujet" value="AI training"><span>AI training</span></label><label class="puce"><input type="radio" name="sujet" value="Visibility"><span>Visibility</span></label><label class="puce"><input type="radio" name="sujet" value="Tools"><span>Tools</span></label><label class="puce"><input type="radio" name="sujet" value="Web app"><span>Web app</span></label><label class="puce"><input type="radio" name="sujet" value="Other"><span>Other</span></label></fieldset><label class="ch">Full name<input name="nom" type="text" required autocomplete="name"></label><label class="ch">Email<input name="email" type="email" required autocomplete="email"></label><label class="ch">Phone (optional)<input name="telephone" type="tel" autocomplete="tel"></label><label class="ch">Your goal, in a few words<textarea name="message" rows="3" required></textarea></label><button class="bouton" type="submit">Send</button><p class="etat" role="status"></p></form>
+<p class="lieu">Yvelines · Île-de-France · Working across France</p></div></section>
+<!-- FIN ECRANS APP -->
 <!-- NOUVEAU : Votre app -->
-<section id="nouveau-app" style="background:#FFFFFF;position:relative;overflow:hidden">
+<section id="nouveau-app" data-v="pc" style="background:#FFFFFF;position:relative;overflow:hidden">
 <div style="max-width:1280px;margin:0 auto;padding:110px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:64px">
 <div data-rv="1" style="flex:1.1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <div class="kick" style="display:flex;align-items:center;gap:12px;color:#2F6F75"><span class="nv-pill">New</span>Your web app</div>
@@ -218,7 +239,7 @@ html{scroll-padding-top:72px}
 </div>
 </section>
 
-<section id="approche" data-sticky="approche" style="position:relative;height:300vh;background:#f4f5f3">
+<section id="approche" data-v="accueil" data-sticky="approche" style="position:relative;height:300vh;background:#f4f5f3">
   <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center">
     <div style="width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:clamp(28px,5vh,56px)">
       <div style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#33676d"><span style="width:40px;height:1px;background:#33676d;display:block"></span>01 — Our approach</div>
@@ -232,7 +253,7 @@ html{scroll-padding-top:72px}
   </div>
 </section>
 
-<section id="presentation-video" style="background:#f4f5f3;padding:clamp(80px,12vh,140px) clamp(20px,4vw,56px)">
+<section id="presentation-video" data-v="accueil" style="background:#f4f5f3;padding:clamp(80px,12vh,140px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,5vh,56px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
@@ -276,7 +297,7 @@ html{scroll-padding-top:72px}
 })();
 </script>
 
-<section id="methode" data-sticky="methode" style="position:relative;height:460vh;background:#13292b;color:#fff">
+<section id="methode" data-v="accueil" data-sticky="methode" style="position:relative;height:460vh;background:#13292b;color:#fff">
   <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,6vh,64px)">
     <div style="width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px">
@@ -320,7 +341,7 @@ html{scroll-padding-top:72px}
   </div>
 </section>
 
-<section id="formules" style="background:#f4f5f3;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<section id="formules" data-v="pc" style="background:#f4f5f3;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,8vh,96px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px">
@@ -395,7 +416,7 @@ html{scroll-padding-top:72px}
   </div>
 </section>
 
-<section id="experts" style="position:relative;overflow:hidden;background:#0d1d1f;color:#fff;padding:clamp(120px,20vh,220px) clamp(20px,4vw,56px)">
+<section id="experts" data-v="accueil" style="position:relative;overflow:hidden;background:#0d1d1f;color:#fff;padding:clamp(120px,20vh,220px) clamp(20px,4vw,56px)">
   <div style="position:absolute;inset:0;overflow:hidden">
     <img data-speed="-0.18" src="/public/photos/best-3.jpg" alt="" style="position:absolute;left:0;top:-20%;width:100%;height:140%;object-fit:cover;opacity:.32;will-change:transform">
   </div>
@@ -429,13 +450,13 @@ html{scroll-padding-top:72px}
   </div>
 </section>
 
-<div aria-hidden="true" style="background:#f4f5f3;overflow:hidden;padding:clamp(64px,10vh,120px) 0 0;display:flex;flex-direction:column;gap:8px;color:#13292b">
+<div aria-hidden="true" data-v="accueil" style="background:#f4f5f3;overflow:hidden;padding:clamp(64px,10vh,120px) 0 0;display:flex;flex-direction:column;gap:8px;color:#13292b">
   <div style="overflow:hidden"><div data-marquee="1" style="display:flex;gap:.5em;width:max-content;white-space:nowrap;font-size:clamp(52px,8vw,132px);font-weight:500;letter-spacing:-.045em;line-height:1;will-change:transform">
     <span>Exceptional properties</span><span style="color:#549ba2">■</span><span>Châteaux &amp; Estates</span><span style="color:#549ba2">■</span><span>Hospitality &amp; Restaurants</span><span style="color:#549ba2">■</span><span>Exceptional properties</span><span style="color:#549ba2">■</span><span>Châteaux &amp; Estates</span><span style="color:#549ba2">■</span><span>Hospitality &amp; Restaurants</span><span style="color:#549ba2">■</span><span>Exceptional properties</span><span style="color:#549ba2">■</span><span>Châteaux &amp; Estates</span><span style="color:#549ba2">■</span><span>Hospitality &amp; Restaurants</span><span style="color:#549ba2">■</span><span>Exceptional properties</span><span style="color:#549ba2">■</span><span>Châteaux &amp; Estates</span><span style="color:#549ba2">■</span><span>Hospitality &amp; Restaurants</span><span style="color:#549ba2">■</span>
   </div></div>
 </div>
 
-<section id="domaines" style="background:#f4f5f3;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<section id="domaines" data-v="accueil" style="background:#f4f5f3;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,8vh,88px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px">
@@ -482,14 +503,14 @@ html{scroll-padding-top:72px}
 }
 </style>
 
-<section id="cas" style="background:#e3ecec;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<section id="cas" data-v="accueil" style="background:#e3ecec;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,8vh,88px)">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
       <div style="display:flex;flex-direction:column;gap:20px">
         <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#33676d"><span style="width:40px;height:1px;background:#33676d;display:block"></span>06 — Case studies</div>
         <h2 style="margin:0;font-size:clamp(36px,5vw,76px);font-weight:500;letter-spacing:-.04em;line-height:1;color:#13292b">
-          <span data-reveal="mask" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Real situations,</span></span>
-          <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#33676d">tangible results.</span></span>
+          <span data-reveal="mask" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Three places,</span></span>
+          <span data-reveal="mask" data-delay="120" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#33676d">three projects.</span></span>
         </h2>
       </div>
     </div>
@@ -515,9 +536,9 @@ html{scroll-padding-top:72px}
 
 <div class="dc">
 <!-- CARTE 2 · PREMIER ÉCHANGE -->
-<section class="end" id="contact"><div class="wrap"><div class="eyebrow">First conversation</div><h2>What’s your <em>next decision?</em></h2><p>In 20 minutes, we’ll discuss your situation and identify a practical next step.</p><div class="actions"><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a call</a><a href="#demande" class="textlink">Tell us about your project</a></div></div></section>
+<section class="end" id="contact" data-v="pc"><div class="wrap"><div class="eyebrow">First conversation</div><h2>What’s your <em>next decision?</em></h2><p>In 20 minutes, we’ll discuss your situation and identify a practical next step.</p><div class="actions"><a class="btn book" data-event="calendar" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Book a call</a><a href="#demande" class="textlink">Tell us about your project</a></div></div></section>
 </div>
-<section id="demande" style="background:#13292b;color:#fff;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
+<section id="demande" data-v="pc" style="background:#13292b;color:#fff;padding:clamp(100px,16vh,180px) clamp(20px,4vw,56px)">
   <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(48px,6vw,112px)">
     <div style="display:flex;flex-direction:column;gap:32px">
       <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#7fc0c6"><span style="width:40px;height:1px;background:#7fc0c6;display:block"></span>In writing</div>
@@ -530,13 +551,14 @@ html{scroll-padding-top:72px}
         <span>Yvelines · Île-de-France · Working across France</span>
       </div>
     </div>
-    <form action="https://formspree.io/f/mbdaboon" method="POST" data-reveal="up" data-delay="200" style="display:flex;flex-direction:column;gap:8px;padding:clamp(28px,3.4vw,52px);border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);align-self:start">
+    <form action="https://formspree.io/f/mbdaboon" method="POST" data-envoi data-reveal="up" data-delay="200" style="display:flex;flex-direction:column;gap:8px;padding:clamp(28px,3.4vw,52px);border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);align-self:start">
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Full name</span><input name="nom" required placeholder="John Smith" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Email</span><input name="email" type="email" required placeholder="john@company.com" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Phone</span><input name="telephone" type="tel" placeholder="+33 6 00 00 00 00" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0"></label>
       <label style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7fc0c6">Your needs in a few words</span><textarea name="message" rows="3" placeholder="Your goal, your context…" style="background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:4px 0;resize:vertical"></textarea></label>
       <button type="submit" style="margin-top:24px;align-self:stretch;padding:18px 28px;border-radius:999px;border:0;background:#549ba2;color:#0d1d1f;font-size:15px;font-weight:600;cursor:pointer;transition:background .3s">Send my request →</button>
-    </form>
+    <p class="etat-pc" role="status"></p>
+</form>
   </div>
 </section>
 
@@ -622,7 +644,12 @@ html{scroll-padding-top:72px}
   setActive(0);
 
   // 5) Scroll ancre
-  if (location.hash.length > 1) setTimeout(() => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }); }, 300);
+  if (location.hash.length > 1) {
+    let touched = false;
+    ['wheel','touchstart','keydown','pointerdown'].forEach(t => addEventListener(t, () => { touched = true; }, { passive: true, once: true }));
+    const go = () => { if (touched) return; const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    setTimeout(go, 300); setTimeout(go, 900); addEventListener('load', () => setTimeout(go, 150));
+  }
 
   // 6) rAF loop (parallaxe + sticky)
   if (prefersReduced) return;
@@ -661,9 +688,9 @@ html{scroll-padding-top:72px}
           sec.querySelectorAll('[data-card]').forEach(el => { const cr = el.getBoundingClientRect(); const c = (cr.left + cr.width / 2 - vw / 2) / vw; el.style.transform = `translate3d(0,${Math.abs(c) * 50 * k}px,0) rotate(${c * 3 * k}deg)`; });
         }
       });
-      q('[data-speed]').forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; el.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * (+el.dataset.speed) * k}px,0)`; });
+      if (vw > 960) q('[data-speed]').forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; el.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * (+el.dataset.speed) * k}px,0)`; });
       q('[data-marquee]').forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const d = +el.dataset.marquee; const x = (r.top - vh) * 1.1 * k; el.style.transform = d > 0 ? `translate3d(${x}px,0,0)` : `translate3d(${-x - el.scrollWidth * .45}px,0,0)`; });
-      const cards = q('[data-stack]');
+      const cards = vw > 960 ? q('[data-stack]') : [];
       cards.forEach((c, i) => { const nx = cards[i + 1]; if (!nx) return; const t = cl(1 - (nx.getBoundingClientRect().top - c.getBoundingClientRect().top) / (vh * .8)); c.style.transform = `scale(${1 - t * .06})`; c.style.filter = `brightness(${1 - t * .2})`; });
       if (vw >= 900 && performance.now() - hoverAt > 1500) {
         const rows = q('[data-row]'); let best = -1, bd = 1e9;
@@ -676,9 +703,11 @@ html{scroll-padding-top:72px}
 })();
 </script>
 <script>
-(function(){var s=document.querySelector('.nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
+(function(){var s=document.querySelector('#nouveau-app .nv-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=0;
 function u(){tk=0;var r=s.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));s.style.setProperty('--p',p.toFixed(3));}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
 </script>
+<nav class="onglets" aria-label="Quick access"><a href="/en/" data-onglet="accueil" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#services" data-onglet="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</a><a href="/en/expertises/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.3a3.4 3.4 0 0 1 0 6.4M17.5 14.9c2.1.7 3.5 2.5 3.5 5.1"/></svg>Experts</a><a href="#contact" data-onglet="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg>Contact</a></nav>
+<script src="/public/onglets/onglets.js?v=3" defer></script>
 </body>
 </html>

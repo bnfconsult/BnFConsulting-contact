@@ -277,3 +277,41 @@ body:has(dialog[open]){overflow:hidden}
 .dc .nouv{font-size:10px;font-weight:600;letter-spacing:.06em;background:var(--blue);color:#04202b;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:2px}
 .dc .motionSwitch{transition:opacity .3s,visibility .3s}.dc .motionSwitch.off{opacity:0;visibility:hidden}
 @media(min-width:961px) and (max-width:1180px){.dc nav{gap:16px}.dc .nouv{display:none}}
+
+/* --- Telephone et tablette : une seule barre, figee ; anneau pose derriere la crete ; place pour les onglets --- */
+@media(max-width:960px){
+.dc .dchead{position:fixed;z-index:70;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.dc .dchead:before{content:'';position:absolute;inset:0;z-index:-1;background:#07131f;opacity:0;transition:opacity .25s}
+.dc .dchead.plein:before,.dc .dchead:has(nav.open):before{opacity:1}
+.dc .bar{height:64px}
+.dc .bar>*{animation:none}
+.dc nav.open{top:64px;max-height:calc(100svh - 64px - var(--tabs,0px))}
+header.en-bar,[data-sec="root"]>header{display:none!important}
+.dc#top{position:relative}
+.dc .motionSwitch{position:absolute;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:calc(var(--tabs,0px) + 16px);width:38px;height:38px;backdrop-filter:none;-webkit-backdrop-filter:none}
+section[data-sec="man"]>div,[data-sticky]>div{height:100svh!important;box-sizing:border-box;padding-top:64px;padding-bottom:var(--tabs,0px)}
+}
+@media(max-width:680px){
+.dc .hero{min-height:max(600px,100svh);align-items:end}
+.dc .heroContent{padding:0 0 calc(var(--tabs,0px) + 16px)}
+.dc .hero .eyebrow{margin-bottom:12px}
+.dc .hero p{margin-top:12px;font-size:1.02rem;line-height:1.45}
+.dc .hero .actions{margin-top:20px;gap:14px}
+.dc .hero .base{inset:auto 0 calc(var(--tabs,0px) + 16px);height:38px;padding-right:48px;justify-content:flex-end;pointer-events:none}
+.dc .hero .base .frames{pointer-events:auto}
+.dc .hero .scroll{display:none}
+.dc .hero .frames button{width:40px;padding:2px;border-radius:7px}
+.dc .watch{min-height:38px}
+.dc .watch small{display:none}
+.dc .panorama .scenery img{inset:auto;left:var(--mx,-135px);top:var(--my,-42px);width:var(--mw,537px);height:var(--mh,403px);max-width:none;object-fit:fill;filter:saturate(1.35) brightness(1.5) contrast(1.06);-webkit-mask-image:linear-gradient(#000 58%,transparent 98%);mask-image:linear-gradient(#000 58%,transparent 98%)}
+.dc .panorama .shade{background:linear-gradient(0deg,#061321 0%,#061321d9 38%,#06132100 72%),linear-gradient(180deg,#020b1eb3,transparent 22%)}
+}
+@media(max-width:350px){.dc .hero .frames{display:none}}
+/* Accueil EN : la methode tient entre la barre et les onglets */
+@media(max-width:680px){
+[data-sticky="methode"]>div{gap:18px!important}
+[data-sticky="methode"] [data-card]{min-height:min(280px,36svh)!important;gap:14px!important;padding:20px!important}
+[data-sticky="methode"] [data-card]>span:first-child{font-size:56px!important}
+[data-sticky="methode"] h2{font-size:32px!important}
+}
+@media(max-width:680px) and (max-height:640px){[data-sticky="methode"] p[style*="max-width:400px"]{display:none}}

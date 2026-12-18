@@ -1,0 +1,88 @@
+/* Ecrans "app" de l'accueil : Services et Contact (telephone et tablette) */
+.ecran,.acces{display:none}
+@media(max-width:960px){
+html[data-vue="accueil"] [data-v]:not([data-v~="accueil"]),
+html[data-vue="services"] [data-v]:not([data-v~="services"]),
+html[data-vue="contact"] [data-v]:not([data-v~="contact"]){display:none!important}
+.ecran,.acces{--encre:#0b1d29;--gris:#4b5d68;--bleu:#16b1cc;--trait:#dbe6e8;box-sizing:border-box;color:var(--encre);font-family:OngletsDM,-apple-system,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+.ecran *,.acces *{box-sizing:border-box}
+.ecran{display:block;min-height:calc(100svh - var(--tabs));padding:84px max(18px,env(safe-area-inset-right,0px)) 32px max(18px,env(safe-area-inset-left,0px));background:#eef3f5}
+.ecran>div{max-width:640px;margin:0 auto}
+.ecran h2,.acces h2{margin:0;font:500 clamp(30px,8.4vw,42px)/1.08 OngletsDM,Arial,sans-serif;letter-spacing:-.045em;color:var(--encre)}
+.ecran p{margin:0}
+.ecran a,.acces a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ecran svg,.acces svg{width:24px;height:24px;flex:none;display:block}
+.ecran :focus-visible,.acces :focus-visible{outline:3px solid #0098cd;outline-offset:2px}
+/* les deux icones du haut */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin-bottom:24px;border-radius:22px;background:#dde7ea}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px 11px;border:0;border-radius:17px;background:none;color:#4b5d68;font:500 15px/1 OngletsDM,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.seg svg{width:28px;height:28px}
+.seg [aria-selected="true"]{background:#fff;color:#0b1d29;box-shadow:0 3px 12px #0b1d291f}
+.seg [aria-selected="true"] svg{color:#0a93ab}
+/* cartes de services */
+.cartes{display:grid;gap:12px;margin-top:20px}
+.carte{border-radius:24px;background:#fff;box-shadow:0 1px 2px #0b1d2912,0 10px 26px -18px #0b1d2955;overflow:hidden}
+.carte summary{display:grid;grid-template-columns:56px 1fr 22px;gap:15px;align-items:center;padding:18px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.carte summary::-webkit-details-marker{display:none}
+.ico{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:#0b2a38;color:#6fe3f4}
+.ico svg{width:28px;height:28px}
+.carte b,.tuile b{display:block;font-weight:500;font-size:20px;line-height:1.15;letter-spacing:-.025em}
+.carte small{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:var(--gris)}
+.carte summary>svg{width:20px;height:20px;color:#7d919c;transition:transform .25s}
+.carte[open] summary>svg{transform:rotate(90deg)}
+.carte>div{padding:2px 18px 20px}
+.carte ul{margin:0;padding:0;list-style:none}
+.carte li{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--trait);font-size:16px;line-height:1.35}
+.carte li:before{content:'';flex:none;width:8px;height:8px;margin-top:7px;border-radius:3px;background:var(--bleu)}
+.carte .prix{padding:13px 0 16px;border-top:1px solid var(--trait);font-size:16px;line-height:1.4;color:var(--gris)}
+.prix strong{font-weight:500;color:var(--encre);white-space:nowrap}
+.bouton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border:0;border-radius:17px;background:#0b2a38;font:500 17px/1.15 OngletsDM,Arial,sans-serif;cursor:pointer;text-align:center}
+.ecran a.bouton,.ecran button.bouton{color:#fff}
+.ecran a.bouton.clair{background:#e4edef;color:var(--encre)}
+.bouton:disabled{opacity:.6}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* web app */
+.wa-corps{padding:20px 18px!important}
+.wa-corps h2{font-size:clamp(27px,7.4vw,36px);margin-bottom:14px}
+/* contact */
+.actions4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
+.tuile{display:flex;flex-direction:column;gap:20px;min-height:128px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 1px 2px #0b1d2912,0 10px 26px -18px #0b1d2955;touch-action:manipulation}
+.tuile .ico{width:46px;height:46px;border-radius:14px}.tuile .ico svg{width:24px;height:24px}
+.tuile b{font-size:18px}.tuile small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--gris)}
+.tuile.fort{background:#0b2a38;color:#fff}.tuile.fort small{color:#b9ced7}.tuile.fort .ico{background:#6fe3f4;color:#0b2a38}
+.tuile:active,.bouton:active{transform:scale(.98)}
+.fiche{display:grid;gap:16px;padding:20px 18px;border-radius:24px;background:#fff;box-shadow:0 1px 2px #0b1d2912,0 10px 26px -18px #0b1d2955}
+.fiche h3{margin:0;font:500 22px/1.15 OngletsDM,Arial,sans-serif;letter-spacing:-.03em}
+.fiche label.ch{display:grid;gap:7px;font-size:15px;color:var(--gris)}
+.fiche input:not([type=radio]),.fiche textarea{width:100%;min-width:0;min-height:50px;padding:12px 14px;border:1px solid #c6d5d9;border-radius:14px;background:#f7fafb;color:var(--encre);font:400 17px/1.35 -apple-system,Arial,sans-serif;-webkit-appearance:none;appearance:none}
+.fiche textarea{min-height:104px;resize:vertical;display:block}
+.fiche fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.fiche legend{padding:0 0 8px;font-size:15px;color:var(--gris)}
+.puce{position:relative}
+.puce input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.puce span{display:block;padding:12px 15px;border:1px solid #c6d5d9;border-radius:99px;font-size:15px;line-height:1.2}
+.puce input:checked+span{background:#0b2a38;border-color:#0b2a38;color:#fff}
+.puce input:focus-visible+span{outline:3px solid #0098cd;outline-offset:2px}
+.etat{margin:0;font-size:16px;line-height:1.4}.etat:empty{display:none}
+.lieu{margin-top:16px!important;text-align:center;font-size:14px;color:var(--gris)}
+/* acces rapides sur l'accueil */
+.acces{display:block;padding:40px 18px 44px;background:#eef3f5}
+.acces>div{max-width:640px;margin:0 auto}
+.acces .actions4{margin-bottom:0}
+/* encart web app : le telephone et sa notification, comme sur l'accueil */
+.encart{overflow:hidden;background:linear-gradient(#dff3f7,#fff 46%)}
+.encart .nv-stage{display:flex;justify-content:center;padding:46px 0 12px}
+.encart .nv-ph{width:min(58vw,250px)}
+.encart .nv-notif{width:min(310px,82vw)}
+.encart .nv-ph b,.encart .nv-notif b{font-size:inherit;letter-spacing:0;line-height:inherit;display:inline}
+.encart .nv-ft b{display:block}
+/* autres prestations */
+.autres{margin-top:44px;scroll-margin-top:64px}
+.autres h2{font-size:clamp(27px,7.4vw,36px)}
+.carte .val{display:block;font-size:17px;margin-top:6px;color:var(--encre)}
+.carte .val s{color:#6d808a;margin-right:6px}
+.carte img{height:22px;width:auto;display:inline-block;vertical-align:-4px;filter:drop-shadow(0 1px 1.5px rgba(14,44,48,.55))}
+}
+@media(max-width:340px){.tuile{padding:14px}.carte summary{grid-template-columns:48px 1fr 18px;gap:12px;padding:15px}.carte .ico{width:48px;height:48px}.duo{grid-template-columns:1fr}}
+/* message d'envoi du formulaire, toutes tailles */
+.etat-pc{margin:0;font-size:16px;line-height:1.5}.etat-pc:empty{display:none}

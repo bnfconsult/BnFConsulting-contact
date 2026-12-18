@@ -1,0 +1,17 @@
+/* Barre du haut figee + onglets du bas (telephone et tablette, jusqu'a 960 px) */
+@font-face{font-family:OngletsDM;src:url(/public/cartes/medium.ttf);font-weight:500;font-display:swap}
+.onglets{display:none}
+@media(max-width:960px){
+:root{--tabs:calc(58px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-top:68px}
+body{padding-bottom:var(--tabs)!important}
+.onglets{position:fixed;inset:auto 0 0;z-index:80;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabs);box-sizing:border-box;padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));background:#07131f;border-top:1px solid #ffffff24;font-family:OngletsDM,-apple-system,Arial,sans-serif}
+.onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;color:#a9b8c4;text-decoration:none;font-size:11px;line-height:1;font-weight:500;letter-spacing:0;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s}
+.onglets svg{width:23px;height:23px;display:block}
+.onglets a[aria-current]{color:#4fe0f5}
+.onglets a:active svg{transform:scale(.9)}
+.onglets a:focus-visible{outline:2px solid #4fe0f5;outline-offset:-4px;border-radius:10px}
+.menu-open .onglets{z-index:40}
+}
+@media(max-width:340px){.onglets a{font-size:10px}}
+@media print{.onglets{display:none}}

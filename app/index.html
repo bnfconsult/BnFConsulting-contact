@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SS92XFM5CQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SS92XFM5CQ');</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre app sur mesure pour votre commerce · BNFConsulting</title>
 <meta name="description" content="Votre site internet, en mieux : une web app à votre nom pour votre restaurant, commerce ou lieu, qui s'ouvre d'un lien ou d'un QR code. Réservations, demandes, espace pour tout modifier. À partir de 1 490 € HT ou 149 € HT par mois. Partout en France.">
 <link rel="canonical" href="https://www.bnf-consulting.fr/app/">
@@ -46,6 +46,8 @@ h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height
 .ph::after{content:"";position:absolute;top:2.4cqw;left:50%;width:30cqw;height:8cqw;margin-left:-15cqw;background:#1d1d1f;border-radius:6cqw;z-index:5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="/public/onglets/onglets.css?v=3">
+<style>@media(max-width:960px){.nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;-webkit-transform:translateZ(0);transform:translateZ(0)}.film{min-height:calc(100svh - 56px - var(--tabs))!important}.film video{height:min(calc(100svh - 56px - var(--tabs) - 110px),calc(92vw*16/9))!important}}</style>
 </head>
 <body>
 
@@ -472,5 +474,7 @@ function start(){started=true;if(R||!intro){next();return}show(intro);if(intro.t
 if(R){next();return}
 new IntersectionObserver(e=>e.forEach(x=>{vis=x.isIntersecting;if(vis&&!started)start();else if(vis&&i>=0&&!t)t=setTimeout(next,1200);else if(!vis){clearTimeout(t);t=null}}),{threshold:.35}).observe(p)})})();
 </script>
+<nav class="onglets" aria-label="Accès rapide"><a href="/" data-onglet="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="/#services" data-onglet="services" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</a><a href="/expertises/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.3a3.4 3.4 0 0 1 0 6.4M17.5 14.9c2.1.7 3.5 2.5 3.5 5.1"/></svg>Experts</a><a href="/#contact" data-onglet="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg>Contact</a></nav>
+<script src="/public/onglets/onglets.js?v=3" defer></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+/* Telephones animes de l'onglet Web app (repris de la page /app/), isoles sous .tel */
+.tel .ph{position:relative;container-type:inline-size;aspect-ratio:300/630;border-radius:clamp(26px,7vw,46px);background:#fff;border:clamp(6px,1.6vw,10px) solid #1d1d1f;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.45),0 0 0 2px #3a3a3c;flex:none;line-height:1.6;--ac:#00A9C2}
+.tel .ph::after{content:"";position:absolute;top:2.4cqw;left:50%;width:30cqw;height:8cqw;margin-left:-15cqw;background:#1d1d1f;border-radius:6cqw;z-index:5}
+.tel .ph.shot img{position:absolute;left:0;right:0;bottom:0;top:8cqw;width:100%;height:calc(100% - 8cqw);object-fit:cover;object-position:top;display:block}
+.tel .pl .sl,.tel .pl .in{opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tel .pl .on{opacity:1;transform:none}
+.tel .ph.pl img.in{top:0;height:100%}
+.tel .eventail{display:flex;justify-content:center;align-items:center}
+.tel .eventail .ph{width:min(36vw,230px,30svh)}
+.tel .eventail .ph:nth-child(1){z-index:1;transform:translateX(calc(36% + (1 - var(--p,0))*58%)) rotate(calc(-7deg*var(--p,0))) scale(.9)}
+.tel .eventail .ph:nth-child(2){z-index:3;width:min(50vw,300px,38svh);transform:translateY(calc((1 - var(--p,0))*28px)) scale(calc(.9 + .1*var(--p,0)))}
+.tel .eventail .ph:nth-child(3){z-index:1;transform:translateX(calc(-36% - (1 - var(--p,0))*58%)) rotate(calc(7deg*var(--p,0))) scale(.9)}
+/* la scene reste en place pendant que les telephones s'ouvrent */
+.scene{position:relative;height:calc(150svh - 64px);margin:0 -18px 8px;overflow-x:clip}
+.scene>div{position:sticky;top:64px;height:calc(100svh - 64px - var(--tabs));display:flex;flex-direction:column;justify-content:center;gap:34px;overflow:hidden}
+.scene.suite{height:calc(135svh - 64px)}
+.leg{text-align:center;padding:0 20px;opacity:var(--p,0)}
+.leg b{display:block;font-weight:500;font-size:24px;line-height:1.1;letter-spacing:-.035em}.leg span{display:block;margin-top:6px;font-size:15px;color:var(--gris)}
+@media(prefers-reduced-motion:reduce){.scene,.scene.suite{height:auto}.scene>div{position:static;height:auto;padding:24px 0 40px}.tel .pl .sl,.tel .pl .in{transition:none}.tel *{animation:none!important}}
+.tel .scr.mb{--bx:#6e1f2e;--cr:#f8f0e6;background:var(--cr);font-size:4cqw}
+.tel .mb .body{padding:14cqw 4.5cqw 0}
+.tel .mb .tabs{background:#fff;border-color:#efe3d6}
+.tel .mb .tabs .on{color:var(--bx)}
+.tel .mb .tabs .mid{width:11cqw;height:11cqw;border-radius:3.4cqw;background:var(--bx);color:#fff;display:grid;place-items:center;margin-top:-4cqw}
+.tel .mb .tabs .mid svg{stroke:#fff}
+.tel .serif{font-family:Georgia,serif}
+.tel .scr.mbA{background:#120a10;color:#fff}
+.tel .mbA .body{padding:0;position:relative}
+.tel .neon{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 30%,#5a0d48 0,#1a0a17 60%,#0d070c);overflow:hidden}
+.tel .neon b{position:absolute;left:6cqw;top:42%;font:400 15cqw/1 Yellowtail,cursive;color:#ffe6fb;transform:rotate(-6deg);white-space:nowrap;text-shadow:0 0 1cqw #fff,0 0 3cqw #ff4fd8,0 0 7cqw #ff2bc8,0 0 14cqw #c2149e;animation:flick 5s infinite}
+.tel .neon i{position:absolute;left:-10%;top:12%;width:120%;height:1.4cqw;background:#ff6be0;box-shadow:0 0 4cqw #ff2bc8;transform:rotate(-14deg)}
+.tel .mbA .hd{position:absolute;top:13cqw;left:4cqw;right:4cqw;display:flex;align-items:center;gap:2.4cqw;font-size:3.2cqw;z-index:2}
+.tel .lg{width:9cqw;height:9cqw;border-radius:50%;border:.4cqw solid #fff;display:grid;place-items:center;font:700 2.4cqw Montserrat}
+.tel .mbA .hd span:last-child,.tel .mbA .hd .p{margin-left:auto;background:rgba(255,255,255,.14);border-radius:5cqw;padding:1.6cqw 3cqw}
+.tel .mbA .hd .q{background:#f4d9b8;color:#3b1d14;border-radius:5cqw;padding:1.6cqw 3cqw}
+.tel .mbA .foot{position:absolute;left:4.5cqw;right:4.5cqw;bottom:5cqw;z-index:2}
+.tel .mbA small{font-size:2.8cqw;letter-spacing:.12em;opacity:.8}
+.tel .mbA h4{font:400 8.4cqw/1.08 Georgia,serif;margin:1.6cqw 0 2cqw}
+.tel .mbA p{font-size:3.2cqw;opacity:.8;margin:0 0 4cqw}
+.tel .b1,.tel .b2{display:block;text-align:center;border-radius:3cqw;padding:3.4cqw;font-size:3.6cqw;font-weight:600;margin-top:2.4cqw}
+.tel .b1{background:#f4d9b8;color:#3b1d14}
+.tel .b2{background:rgba(255,255,255,.1);border:.3cqw solid rgba(255,255,255,.25)}
+.tel .mbA .ask{text-align:center;font-size:3cqw;margin-top:3.4cqw;opacity:.85}
+.tel .st{display:flex;gap:2.6cqw;margin:3cqw 0}
+.tel .st div{text-align:center;font-size:2.7cqw;color:#7d6a5f}
+.tel .st i{display:block;width:13cqw;height:13cqw;border-radius:50%;border:.6cqw solid var(--bx);margin-bottom:1cqw;background-size:cover;background-position:center}
+.tel .gift{background:var(--bx);color:#fff;border-radius:4cqw;padding:3.4cqw;display:flex;gap:3cqw;align-items:center;font-size:3cqw;line-height:1.35}
+.tel .gift b{display:block;font-size:3.6cqw}
+.tel .gift i{width:9cqw;height:9cqw;border-radius:2.4cqw;background:rgba(255,255,255,.18);flex:none;display:grid;place-items:center;font-style:normal}
+.tel .lab{font-size:2.8cqw;letter-spacing:.12em;color:#9a8678;margin:4cqw 0 2cqw;font-weight:600}
+.tel .mc{display:flex;gap:2cqw}
+.tel .mc span{background:#fff;border-radius:5cqw;padding:2cqw 3cqw;font-size:3.2cqw;border:.3cqw solid #eadccd}
+.tel .pc{position:relative;height:36cqw;border-radius:4.5cqw;overflow:hidden;margin-top:3cqw;background-size:cover;background-position:center;color:#fff}
+.tel .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,8,8,.78))}
+.tel .pc div{position:absolute;left:4cqw;bottom:3.4cqw;z-index:1}
+.tel .pc b{display:block;font:400 6.4cqw Georgia,serif}
+.tel .pc small{font-size:2.9cqw;opacity:.85}
+.tel .host{background:#231a1a;color:#fff;border-radius:4.5cqw;padding:3.6cqw;margin-top:2cqw}
+.tel .host .r{display:flex;gap:3cqw;align-items:center;font-size:3cqw;line-height:1.35}
+.tel .host .r i{width:11cqw;height:11cqw;border-radius:50%;background:linear-gradient(135deg,#c48b6a,#6e1f2e);flex:none}
+.tel .host b{display:block;font-size:3.8cqw}
+.tel .host .bt{display:flex;gap:2cqw;margin-top:3cqw}
+.tel .host .bt span{flex:1;text-align:center;border-radius:2.6cqw;padding:2.4cqw;font-size:3.2cqw;font-weight:600;background:#f4d9b8;color:#3b1d14}
+.tel .host .bt span+span{background:rgba(255,255,255,.12);color:#fff}
+.tel .req{background:#fff;border-radius:4.5cqw;padding:3.6cqw;margin-top:3cqw;border:.3cqw solid #efe3d6}
+.tel .req .t{display:flex;justify-content:space-between;align-items:center}
+.tel .req .t b{font:400 5cqw Georgia,serif}
+.tel .req .t span{background:var(--bx);color:#fff;font-size:2.6cqw;border-radius:3cqw;padding:.8cqw 2.2cqw}
+.tel .req small{color:#9a8678;font-size:2.8cqw}
+.tel .tl{list-style:none;padding:0;margin:3cqw 0}
+.tel .tl li{border:0;display:flex;align-items:center;gap:2.4cqw;padding:1.8cqw 0;font-size:3.3cqw}
+.tel .tl li em{margin-left:auto;font-style:normal;color:#9a8678;font-size:2.8cqw}
+.tel .tl .ck{width:4.4cqw;height:4.4cqw;border-radius:50%;background:var(--bx);flex:none;display:grid;place-items:center;color:#fff;font-size:2.6cqw;font-style:normal}
+.tel .tl li.no .ck{background:none;border:.4cqw solid #d8c8b8}
+.tel .tl li.no{color:#9a8678}
+.tel .cta{background:var(--bx);color:#fff;text-align:center;border-radius:3cqw;padding:3.2cqw;font-size:3.4cqw;font-weight:600}
+.tel .nt{font-size:3cqw;padding:2.4cqw 0;border-top:.3cqw solid #efe3d6;display:flex;gap:2.4cqw}
+.tel .nt i{width:2cqw;height:2cqw;border-radius:50%;background:var(--bx);margin-top:1.2cqw;flex:none}
+.tel .scr{position:absolute;inset:0;background:#fff;color:#1d1d1f;font-family:Montserrat,sans-serif;font-size:4.3cqw;line-height:1.3;display:flex;flex-direction:column}
+.tel .scr .body{flex:1;overflow:hidden;padding:15cqw 5cqw 0;position:relative}
+.tel .tabs{display:flex;justify-content:space-around;border-top:.4cqw solid #ececf0;padding:2.4cqw 0 5cqw;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:relative;z-index:3}
+.tel .tabs span{display:flex;flex-direction:column;align-items:center;gap:.8cqw;font-size:3.2cqw;color:#8e8e93}
+.tel .tabs svg{width:7cqw;height:7cqw;fill:none;stroke:currentColor;stroke-width:1.8}
+.tel .tabs .on{color:var(--ac);font-weight:600}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.6}96%{opacity:1}}
