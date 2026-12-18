@@ -56,8 +56,8 @@ a{color:#2F6F75}a:hover{color:#12383D}
 .js [data-rv="3"]{transition-delay:.3s}
 .js .trait{stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) .45s}
 .js .in .trait,.js .in.trait{stroke-dashoffset:0}
-.js .rideau{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s,transform 1s}
-.js .rideau.in{clip-path:inset(0 0 0 0)}
+.js .rideau img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .rideau.in img{clip-path:inset(0)}
 .col{animation:monte 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes monte{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 .fleche{stroke-dasharray:560;stroke-dashoffset:560;animation:trace 1.6s cubic-bezier(.4,0,.2,1) 1s forwards}
@@ -74,7 +74,7 @@ a{color:#2F6F75}a:hover{color:#12383D}
 .champ:focus{outline:2px solid #16B1CC;outline-offset:1px}
 .mot{transition:color .5s ease}
 @media (max-width:860px){.liens{display:none!important}.pile{position:relative;min-height:0;border-radius:28px 28px 0 0}.rail{display:none!important}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.col,.fleche,.pointe,.plane{animation:none;opacity:1;stroke-dashoffset:0}.js [data-rv],.js .rideau{opacity:1;transform:none;clip-path:none}.js .trait{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.col,.fleche,.pointe,.plane{animation:none;opacity:1;stroke-dashoffset:0}.js [data-rv],.js .rideau img{opacity:1;transform:none;clip-path:none}.js .trait{stroke-dashoffset:0}}
 .nv-bar{display:block;position:relative;z-index:51;background:#0E2C30;color:#E6F4F5;text-align:center;text-decoration:none;font-size:14px;line-height:1.4;padding:11px 20px}
 .nv-bar strong{color:#7FD6E4;font-weight:600;letter-spacing:.04em}.nv-bar-cta{color:#FFFFFF;font-weight:500;margin-left:6px;white-space:nowrap}
 .nv-bar:hover{color:#FFFFFF}.nv-bar:hover .nv-bar-cta{text-decoration:underline}
@@ -117,12 +117,22 @@ header.open .mnav a:nth-child(1){transition-delay:35ms}header.open .mnav a:nth-c
 @media (prefers-reduced-motion:reduce){.nv-ph,.nv-notif{transform:none!important;opacity:1!important}.nv-notif{transform:translate(-50%,0)!important}}
 </style>
 <style id="fix-scroll">
+.lieu{flex:none;width:clamp(190px,26vw,400px);aspect-ratio:4/5;border-radius:28px}.lieu:nth-child(even){margin-top:70px}
+.lieu img{width:100%;height:100%;object-fit:cover;display:block}
+#stripRow{display:flex;gap:24px;width:max-content;padding:0 32px 70px;will-change:transform}
+@media (max-width:960px){
+/* telephone : le texte defile avec la page, sans blocage ni saut */
+section[data-sec="man"]{height:auto!important}
+section[data-sec="man"]>div{position:static!important;height:auto!important;padding:104px 0}
+section[data-sec="strip"]{padding:72px 0 12px!important}
+#reference>div{padding:56px 20px 72px!important;gap:36px!important}
+#stripRow{gap:14px;padding:0 20px 44px}.lieu{border-radius:22px}.lieu:nth-child(even){margin-top:44px}
+}
 /* barre du haut immobile + blocs services sans empilement collant sur mobile */
 header{-webkit-transform:translateZ(0);transform:translateZ(0)}
 @media (max-width:860px){
 header{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .pile{position:relative!important;min-height:0!important;border-radius:28px 28px 0 0}
-section[data-sec="man"]>div{height:100svh!important}
 .fx-ia{flex-direction:column;align-items:stretch!important;gap:14px!important;max-width:420px;margin:0 auto;width:100%}
 .fx-ia .fx-chips{flex-direction:row!important;flex-wrap:wrap;gap:10px!important}
 .fx-ia .fx-chips span{padding:12px 16px!important}
@@ -131,13 +141,13 @@ section[data-sec="man"]>div{height:100svh!important}
 }
 </style>
 <link rel="preload" as="font" href="/public/cartes/regular.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/public/cartes/cartes.css?v=3">
+<link rel="stylesheet" href="/public/cartes/cartes.css?v=4">
 <script>window.bnfVue=function(h){h=(h||'').slice(1);return{services:'services','nouveau-app':'services',tarifs:'services',formules:'services',autres:'services',contact:'contact',demande:'contact'}[h]||'accueil'};document.documentElement.dataset.vue=bnfVue(location.hash)</script>
-<link rel="stylesheet" href="/public/onglets/onglets.css?v=3">
-<link rel="stylesheet" href="/public/onglets/ecrans.css?v=3">
-<link rel="stylesheet" href="/public/onglets/telephones.css?v=3">
+<link rel="stylesheet" href="/public/onglets/onglets.css?v=4">
+<link rel="stylesheet" href="/public/onglets/ecrans.css?v=4">
+<link rel="stylesheet" href="/public/onglets/telephones.css?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Yellowtail&display=swap" media="print" onload="this.media='all'">
-<script src="/public/cartes/cartes.js?v=3" defer></script>
+<script src="/public/cartes/cartes.js?v=4" defer></script>
 </head>
 <body>
 
@@ -151,21 +161,20 @@ section[data-sec="man"]>div{height:100svh!important}
 <section class="hero" data-v="accueil" aria-label="BNFConsulting" data-scene="0">
     <div class="panorama" aria-hidden="true">
       <div class="landscape current"><picture class="scenery"><source media="(max-width:680px)" srcset="/public/cartes/alp-mobile.webp"><img fetchpriority="high" src="/public/cartes/21.webp" alt=""></picture></div>
-      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/altitude.mp4" poster="/public/cartes/city.jpg"></video></div>
-      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/visite.mp4" poster="/public/cartes/layotte.jpg"></video></div>
+      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/videos/leger/altitude.mp4" poster="/public/cartes/city.jpg"></video></div>
+      <div class="landscape"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-ambient data-clip="/public/cartes/visite.mp4" poster="/public/cartes/layotte.webp"></video></div>
       <div class="shade"></div><canvas class="corona"></canvas>
     </div>
     <div class="wrap heroContent"><div class="eyebrow">Conseil en stratégie et opérations</div>
       <h1><span class="line"><span>Voir plus loin.</span></span> <span class="line"><span><em>Agir avec justesse</em><i></i></span></span></h1>
       <p>Formation IA, visibilité, outils et web&nbsp;app&nbsp;: un seul interlocuteur pour faire avancer votre entreprise.</p>
-      <div class="actions"><a href="#contact" class="btn primary">Faire le point sur mon entreprise</a><button class="watch" type="button" data-film><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg></span>Voir le film <small>00:24</small></button></div>
+      <div class="actions"><a href="#contact" class="btn primary">Faire le point sur mon entreprise</a><a class="watch" href="#presentation-video"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg></span>Voir le film</a></div>
     </div>
     <div class="wrap base">
       <a class="scroll" href="#nouveau-app"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>Découvrir BNF</a>
       <div class="frames" role="group" aria-label="Vues du portfolio"><button type="button" data-scene-index="0" aria-pressed="true" aria-label="Montagne"><img src="/public/cartes/thumb0.webp" alt=""></button><button type="button" data-scene-index="1" aria-pressed="false" aria-label="Ville"><img src="/public/cartes/thumb1.webp" alt=""></button><button type="button" data-scene-index="2" aria-pressed="false" aria-label="Terrasse"><img src="/public/cartes/thumb2.webp" alt=""></button></div>
     </div>
   </section>
-  <dialog id="film" aria-label="Film BNF"><button type="button" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button><video controls playsinline preload="none" src="/public/cartes/bnf.mp4" aria-describedby="film-caption"></video><p id="film-caption">Film sans son · De la ville dans les nuages aux tables de Layotte, vues aériennes et visites en immersion.</p></dialog>
 <button class="motionSwitch" data-v="accueil" type="button" aria-label="Mettre les animations en pause" title="Mettre les animations en pause"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="hold" d="M8.5 6v12m7-12v12" fill="none" stroke="currentColor" stroke-width="2.7"/><path class="resume" fill="currentColor" d="M7 5 19 12 7 19Z"/></svg></button>
 </div>
 <!-- NAV -->
@@ -195,7 +204,7 @@ section[data-sec="man"]>div{height:100svh!important}
 <details class="carte" id="carte-visibilite"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5M11 8.500v5"/></svg></span><span><b>Visibilité</b><small>Soyez la réponse que donne l'IA.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Fiche Google et avis remis en ordre</li><li>Un site que les IA savent lire</li><li>Des contenus qui répondent aux vraies questions</li></ul><p class="prix">Inclus dans le Pack Complet avec FLOW, à partir de <strong>850 €/mois</strong>.</p><div class="duo"><a class="bouton" href="#contact">En parler</a><a class="bouton clair" href="#autres">Voir les prix</a></div></div></details>
 <details class="carte" id="carte-outils"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Outils sur mesure</b><small>Grandir avec l'IA, en sécurité.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Un assistant qui connaît votre entreprise</li><li>Les tâches répétitives automatisées</li><li>Des règles d'usage écrites pour vos équipes</li></ul><p class="prix">Un assistant IA dès <strong>150 €/mois</strong>. Projet plus large : sur devis.</p><div class="duo"><a class="bouton" href="#contact">En parler</a><a class="bouton clair" href="#autres">Voir les prix</a></div></div></details>
 </div></div>
-<div id="pan-a" role="tabpanel" aria-labelledby="seg-a" hidden><div class="tel"><div class="scene"><div><div class="eventail" role="img" aria-label="Trois écrans de la web app de La Maison Blanche"><div class="ph" aria-hidden="true"><div class="scr mb mbA"><div class="body"><div class="neon"><i></i><b>Our little Secret</b></div><div class="hd"><span class="lg">MB</span><span><b>La Maison Blanche</b><br>Le Club · La Cantina</span><span class="p">Jeux</span><span class="q">Nuit</span></div><div class="foot"><small>LA NUIT</small><h4>Et quand la nuit tombe, on finit au Club.</h4><p>Privatisé, rien que pour vos invités.</p><span class="b1">Réserver en 3 gestes</span><span class="b2">Découvrir le lieu</span><div class="ask">Une question ? Cyrille vous répond</div></div></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div style="font-size:3cqw;color:#9a8678">Bonsoir Julie</div><div class="serif" style="font-size:8cqw">On fête quoi ?</div><div class="st"><div><i style="background:url(/public/photos/app/maison-blanche-terrasse.jpg) center/cover"></i>Le jour</div><div><i style="background:linear-gradient(135deg,#2b1640,#c2149e)"></i>La nuit</div><div><i style="background:linear-gradient(135deg,#ff4fd8,#5a0d48)"></i>Le Club</div><div><i style="background:url(/public/photos/app/maison-blanche-salle.jpg) center/cover"></i>Cantina</div><div><i style="background:linear-gradient(135deg,#d9b48f,#6e1f2e)"></i>Le salon</div></div><div class="gift"><i>🎁</i><div><b>Votre cadeau de bienvenue</b>Offert à votre première venue</div></div><div class="lab">JE RÉSERVE POUR</div><div class="mc"><span>Une fête</span><span>Un dîner privé</span><span>Un séminaire</span></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-salle.jpg)"><div><b>La Maison Blanche</b><small>Fêtes, dîners privés, séminaires · le Club</small></div></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-terrasse.jpg)"><div><b>La Cantina</b><small>Une table, à emporter, plateaux bureau</small></div></div></div><div class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class=""><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div class="serif" style="font-size:8cqw">Mes demandes</div><div class="host"><div class="r"><i></i><div><b>Cyrille</b>Votre contact à La Maison Blanche. Répond en général sous 1 h.</div></div><div class="bt"><span>Appeler</span><span>Écrire</span></div></div><div class="req"><div class="t"><b>Fête · 40 personnes</b><span>Devis prêt</span></div><small>Samedi 19 décembre, le soir</small><ul class="tl"><li><span class="ck">✓</span>Demande envoyée<em>15 h 42</em></li><li><span class="ck">✓</span>Vue par Cyrille<em>15 h 50</em></li><li><span class="ck">✓</span>Devis envoyé<em>17 h 10</em></li><li class="no"><span class="ck"></span>Date confirmée</li></ul><div class="cta">Voir le devis et bloquer la date</div></div><div class="lab">NOTIFICATIONS</div><div class="nt"><i></i>Cyrille vous a envoyé votre devis</div><div class="nt"><i></i>Votre cadeau de bienvenue est actif</div></div><div class="tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div></div><p class="leg"><b>La Maison Blanche</b><span>Restaurant · club</span></p></div></div><div class="scene suite"><div><div class="eventail"><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot pl" data-pl style="background:#0b1416"><img class="in" src="/public/photos/app/frame/fe-logo.jpg" alt="Animation du logo Frame Events"><img class="sl" src="/public/photos/app/frame/fe-carte.jpg" alt="Frame Events, la carte avec un événement" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"><img class="sl" src="/public/photos/app/frame/fe-position.jpg" alt="Frame Events, la carte autour de soi" loading="lazy"></div><div class="ph shot" style="background:#1f2a2e"><img src="/public/photos/app/frame/fe-soiree.jpg" alt="Frame Events, une soirée en deux étapes" loading="lazy"></div></div><p class="leg"><b>Frame Events</b><span>Les sorties du soir, sur une carte</span></p></div></div></div><div class="carte encart"><a class="nv-stage" href="/app/" aria-label="Découvrir la web app de La Maison Blanche"><div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · maintenant</small>Nouvelle demande : privatisation pour 40 personnes.</div></div><div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)"><div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div><div class="nv-ft"><b>Réserver en 3 gestes</b><span>Découvrir le lieu</span></div></div></div></a><div class="wa-corps"><h2>Votre site, reconfiguré en web&nbsp;app.</h2><ul><li>Rien à télécharger : un lien ou un QR code suffit</li><li>Réservations et demandes rangées, un espace pour tout modifier</li><li>Livrée en trois semaines, sans rien de technique à faire</li></ul><p class="prix">À partir de <strong>1 490 €</strong> ou <strong>149 €/mois</strong>.</p><div class="duo"><a class="bouton" href="/app/">Découvrir</a><a class="bouton clair" href="/app/#contact">Être rappelé</a></div></div></div></div>
+<div id="pan-a" role="tabpanel" aria-labelledby="seg-a" hidden><div class="tel"><div class="scene"><div><div class="eventail" role="img" aria-label="Trois écrans de la web app de La Maison Blanche"><div class="ph" aria-hidden="true"><div class="scr mb mbA"><div class="body"><div class="neon"><i></i><b>Our little Secret</b></div><div class="hd"><span class="lg">MB</span><span><b>La Maison Blanche</b><br>Le Club · La Cantina</span><span class="p">Jeux</span><span class="q">Nuit</span></div><div class="foot"><small>LA NUIT</small><h4>Et quand la nuit tombe, on finit au Club.</h4><p>Privatisé, rien que pour vos invités.</p><span class="b1">Réserver en 3 gestes</span><span class="b2">Découvrir le lieu</span><div class="ask">Une question ? Cyrille vous répond</div></div></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div style="font-size:3cqw;color:#9a8678">Bonsoir Julie</div><div class="serif" style="font-size:8cqw">On fête quoi ?</div><div class="st"><div><i style="background:url(/public/photos/app/maison-blanche-terrasse.webp) center/cover"></i>Le jour</div><div><i style="background:linear-gradient(135deg,#2b1640,#c2149e)"></i>La nuit</div><div><i style="background:linear-gradient(135deg,#ff4fd8,#5a0d48)"></i>Le Club</div><div><i style="background:url(/public/photos/app/maison-blanche-salle.webp) center/cover"></i>Cantina</div><div><i style="background:linear-gradient(135deg,#d9b48f,#6e1f2e)"></i>Le salon</div></div><div class="gift"><i>🎁</i><div><b>Votre cadeau de bienvenue</b>Offert à votre première venue</div></div><div class="lab">JE RÉSERVE POUR</div><div class="mc"><span>Une fête</span><span>Un dîner privé</span><span>Un séminaire</span></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-salle.webp)"><div><b>La Maison Blanche</b><small>Fêtes, dîners privés, séminaires · le Club</small></div></div><div class="pc" style="background-image:url(/public/photos/app/maison-blanche-terrasse.webp)"><div><b>La Cantina</b><small>Une table, à emporter, plateaux bureau</small></div></div></div><div class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class=""><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div><div class="ph" aria-hidden="true"><div class="scr mb"><div class="body"><div class="serif" style="font-size:8cqw">Mes demandes</div><div class="host"><div class="r"><i></i><div><b>Cyrille</b>Votre contact à La Maison Blanche. Répond en général sous 1 h.</div></div><div class="bt"><span>Appeler</span><span>Écrire</span></div></div><div class="req"><div class="t"><b>Fête · 40 personnes</b><span>Devis prêt</span></div><small>Samedi 19 décembre, le soir</small><ul class="tl"><li><span class="ck">✓</span>Demande envoyée<em>15 h 42</em></li><li><span class="ck">✓</span>Vue par Cyrille<em>15 h 50</em></li><li><span class="ck">✓</span>Devis envoyé<em>17 h 10</em></li><li class="no"><span class="ck"></span>Date confirmée</li></ul><div class="cta">Voir le devis et bloquer la date</div></div><div class="lab">NOTIFICATIONS</div><div class="nt"><i></i>Cyrille vous a envoyé votre devis</div><div class="nt"><i></i>Votre cadeau de bienvenue est actif</div></div><div class="tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Découvrir</span><span class=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cantina</span><span class="on"><i class="mid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Réserver</span><span class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Demandes</span><span class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</span></div></div></div></div><p class="leg"><b>La Maison Blanche</b><span>Restaurant · club</span></p></div></div><div class="fe"><div class="ph"><div class="fe-rail"><img src="/public/photos/app/frame/fe-carte.webp" loading="lazy" width="600" height="1298" alt="Frame Events, la carte du soir avec un événement" decoding="async"><img src="/public/photos/app/frame/fe-position.webp" loading="lazy" width="600" height="1298" alt="Frame Events, la carte autour de soi" decoding="async"><img src="/public/photos/app/frame/fe-soiree.webp" loading="lazy" width="600" height="1298" alt="Frame Events, une soirée en deux étapes" decoding="async"></div></div><div class="fe-pas"><button type="button" aria-pressed="true">La carte du soir</button><button type="button" aria-pressed="false">Autour de vous</button><button type="button" aria-pressed="false">Votre soirée</button></div><p class="leg"><b>Frame Events</b><span>Les sorties du soir, sur une carte</span></p></div></div><div class="carte encart"><a class="nv-stage" href="/app/" aria-label="Découvrir la web app de La Maison Blanche"><div class="nv-notif"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg></i><div><small>Votre établissement · maintenant</small>Nouvelle demande : privatisation pour 40 personnes.</div></div><div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.webp)"><div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div><div class="nv-ft"><b>Réserver en 3 gestes</b><span>Découvrir le lieu</span></div></div></div></a><div class="wa-corps"><h2>Votre site, reconfiguré en web&nbsp;app.</h2><ul><li>Rien à télécharger : un lien ou un QR code suffit</li><li>Réservations et demandes rangées, un espace pour tout modifier</li><li>Livrée en trois semaines, sans rien de technique à faire</li></ul><p class="prix">À partir de <strong>1 490 €</strong> ou <strong>149 €/mois</strong>.</p><div class="duo"><a class="bouton" href="/app/">Découvrir</a><a class="bouton clair" href="/app/#contact">Être rappelé</a></div></div></div></div>
 <div class="autres" id="autres"><h2>Découvrir nos autres prestations</h2><div class="cartes"><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>Assistant IA</b><span class="val">150 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Un assistant pour une tâche : devis, relances ou réponses clients</li><li>Vous l'utilisez par message ou vocal</li><li>Réglages et maintenance compris</li></ul><p class="prix">Votre assistant IA. On le crée pour vous et avec vous.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500z"/><path d="M6.500 11.500v4.500c0 1.300 2.500 2.500 5.500 2.500s5.500-1.200 5.500-2.500v-4.500M21.500 9.500v5"/></svg></span><span><b>Accompagnement IA</b><span class="val"><s>500 €</s>430 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Diagnostic de vos tâches et de vos outils</li><li>Mise en place des assistants IA</li><li>Formation de votre équipe</li><li>Point mensuel et relevé du temps gagné</li></ul><p class="prix">Prix de lancement pour les 10 premiers clients.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span><b>Pack Complet avec <img src="/public/photos/v2/flow.png" alt="FLOW" width="336" height="87" loading="lazy"></b><span class="val">À partir de 850 €/mois</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><ul><li>Tout l'Accompagnement IA</li><li>Outil sur mesure : réservation, location de salle, devis automatiques validés sur votre téléphone</li><li>Avis Google et visibilité sur Google et ChatGPT</li><li>Réseaux sociaux : un tournage photo, vidéo et drone par mois</li><li>Publicité pilotée chaque mois (budget pub en plus)</li></ul><p class="prix">2 mois de test, puis 1 500 €/mois.</p><a class="bouton" href="#contact">En parler</a></div></details><details class="carte"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/></svg></span><span><b>Sur mesure</b><span class="val">Sur devis</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><p class="prix">Un projet plus large ? On le chiffre ensemble.</p><a class="bouton" href="#contact">Demander un devis</a></div></details></div></div>
 </div></section>
 <section class="ecran" data-v="contact" aria-label="Contact"><div><h2>Comment préférez-vous échanger ?</h2><div class="actions4"><a class="tuile" href="tel:+33668147915"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16 16 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4z"/></svg></span><span><b>Appeler</b><small>06 68 14 79 15</small></span></a><a class="tuile" href="https://wa.me/33668147915" target="_blank" rel="noopener noreferrer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500"/></svg></span><span><b>WhatsApp</b><small>Écrire un message</small></span></a><a class="tuile" href="mailto:contact@bnf-consulting.fr"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg></span><span><b>Email</b><small>Nous écrire</small></span></a><a class="tuile fort" href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener noreferrer" data-event="calendar"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4m8-4v4M3.500 10h17"/></svg></span><span><b>Rendez-vous</b><small>20 minutes, offert</small></span></a></div>
@@ -218,8 +227,8 @@ section[data-sec="man"]>div{height:100svh!important}
 </div>
 <div data-rv="2" style="flex:1 1 380px;min-width:0;display:flex;justify-content:center">
 <a href="/app/" class="nv-stage" aria-label="Exemple : la web app de La Maison Blanche sur un iPhone, avec une notification" data-cta-location="bloc_app_iphone">
-<div class="nv-notif"><i>MB</i><div><small>La Maison Blanche · maintenant</small>Nouvelle demande : privatisation pour 40 personnes.</div></div>
-<div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.jpg)">
+<div class="nv-notif"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg></i><div><small>Votre établissement · maintenant</small>Nouvelle demande : privatisation pour 40 personnes.</div></div>
+<div class="nv-ph"><div class="nv-scr" style="background-image:linear-gradient(180deg,rgba(18,10,16,.25) 0%,rgba(18,10,16,0) 30%,rgba(18,10,16,.85) 72%),url(/public/photos/app/maison-blanche-salle.webp)">
 <div class="nv-hd"><span class="nv-lg">MB</span><span><b>La Maison Blanche</b><br>Restaurant · club</span></div>
 <div class="nv-ft"><b>Réserver en 3 gestes</b><span>Découvrir le lieu</span></div>
 </div></div>
@@ -252,7 +261,7 @@ section[data-sec="man"]>div{height:100svh!important}
     </div>
     <div data-reveal="up" class="pres-wrapper">
       <div class="pres-phone">
-        <video id="presVideo" src="/public/videos/presentation-telephone.mp4" preload="auto" autoplay playsinline muted loop></video>
+        <video id="presVideo" data-src="/public/videos/leger/presentation-telephone.mp4" poster="/public/photos/presentation-attente.webp" preload="none" playsinline muted loop></video>
       </div>
     </div>
     <style>
@@ -271,15 +280,13 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 <script>
 (function(){
-  var v = document.getElementById('presVideo');
-  if (!v || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if (e.isIntersecting) v.play().catch(function(){});
-      else v.pause();
-    });
-  }, { threshold: 0.05 });
-  io.observe(v);
+  // La video ne se charge qu'a l'approche de la section.
+  var v=document.getElementById('presVideo');
+  function charge(){if(!v.src)v.src=v.dataset.src}
+  if(!('IntersectionObserver' in window)){charge();v.controls=true;return}
+  new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){charge();o.disconnect()}},{rootMargin:'500px 0px'}).observe(v);
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){charge();v.play().catch(function(){})}else v.pause()})},{threshold:.05}).observe(v);
+  document.querySelectorAll('a[href="#presentation-video"]').forEach(function(a){a.addEventListener('click',function(){charge();v.currentTime=0;v.play().catch(function(){})})});
 })();
 </script>
 
@@ -367,26 +374,25 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- BANDE PHOTOS AU SCROLL -->
-<section data-sec="strip" data-v="accueil" style="background: #FFFFFF; position: relative; z-index: 2; overflow: hidden; padding: 100px 0 120px">
+<section data-sec="strip" data-v="accueil" style="background: #FFFFFF; position: relative; z-index: 2; overflow: hidden; padding: 100px 0 30px">
 <div data-rv="1" style="max-width: 1280px; margin: 0 auto 56px; padding: 0 32px">
 <div class="kick" style="color: #2F6F75; margin-bottom: 20px">Sur le terrain</div>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.06; font-weight: 500; letter-spacing: -.02em; max-width: 860px">Des lieux qui méritent <span class="it" style="color: #2F6F75">d'être vus.</span></h2>
 </div>
-<div style="display: flex; gap: 24px; width: max-content; padding-bottom: 70px; will-change: transform" id="stripRow">
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none"><img src="/public/photos/v2/propriete.jpg" loading="lazy" decoding="async" data-img="propriete" alt="Maison en pierre et son jardin" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none; margin-top: 70px"><img src="/public/photos/v2/treille.jpg" loading="lazy" decoding="async" data-img="treille" alt="Table dressée sous une treille" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none"><img src="/public/photos/v2/domaine.jpg" loading="lazy" decoding="async" data-img="domaine" alt="Domaine vu du ciel" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none; margin-top: 70px"><img src="/public/photos/v2/verriere.jpg" loading="lazy" decoding="async" data-img="verriere" alt="Salle de restaurant sous verrière" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none"><img src="/public/photos/v2/terrasse.jpg" loading="lazy" decoding="async" data-img="terrasse" alt="Terrasse ombragée" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none; margin-top: 70px"><img src="/public/photos/v2/terrasse-table.jpg" loading="lazy" decoding="async" data-img="terrasse-table" alt="Table en terrasse" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="zoom" style="width: clamp(240px, 26vw, 400px); aspect-ratio: 4 / 5; border-radius: 28px; flex: none"><img src="/public/photos/v2/architecture.jpg" loading="lazy" decoding="async" data-img="architecture" alt="Architecture moderne" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div id="stripRow">
+<div class="zoom lieu"><img src="/public/photos/lieux/chateau.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Château au milieu des bois, vu du ciel"></div>
+<div class="zoom lieu"><img src="/public/photos/lieux/maison.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Maison contemporaine et son jardin fleuri"></div>
+<div class="zoom lieu"><img src="/public/photos/lieux/nuit.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Immeubles éclairés à la tombée de la nuit"></div>
+<div class="zoom lieu"><img src="/public/photos/lieux/domaine.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Domaine entouré de bois et de champs, vu du ciel"></div>
+<div class="zoom lieu"><img src="/public/photos/lieux/toiture.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Toiture géométrique vue du ciel"></div>
+<div class="zoom lieu"><img src="/public/photos/lieux/crepuscule.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Bâtiment éclairé au crépuscule"></div>
 </div>
 </section>
 
 <!-- REFERENCE -->
 <section id="reference" data-v="accueil" style="background: #F3F8F8; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
-<div class="rideau zoom" data-rv="1" style="flex: 1 1 420px; min-width: 0; border-radius: 28px; aspect-ratio: 4 / 5; max-height: 720px"><img src="/public/photos/v2/domaine.jpg" loading="lazy" decoding="async" data-img="domaine" alt="Un domaine vu du ciel, entouré de bois et de champs" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="rideau zoom" data-rv="1" style="flex: 1 1 420px; min-width: 0; border-radius: 28px; aspect-ratio: 4 / 5; max-height: 720px"><img src="/public/photos/v2/domaine.webp" loading="lazy" decoding="async" data-img="domaine" alt="Un domaine vu du ciel, entouré de bois et de champs" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div data-rv="2" style="flex: 1.1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div class="kick" style="color: #2F6F75">Référence · Châteaux et domaines</div>
 <h2 style="margin: 0; font-size: clamp(34px, 4vw, 60px); line-height: 1.08; font-weight: 500; letter-spacing: -.02em">Le Domaine de l'Arche, <span class="it" style="color: #2F6F75">un lieu que l'on voit enfin.</span></h2>
@@ -404,9 +410,9 @@ section[data-sec="man"]>div{height:100svh!important}
 <h2 style="margin: 0; font-size: clamp(34px, 4vw, 60px); line-height: 1.08; font-weight: 500; letter-spacing: -.02em">Des lieux, des métiers, <span class="it" style="color: #2F6F75">une même exigence.</span></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div data-rv="1" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/propriete.jpg" loading="lazy" decoding="async" data-img="propriete" alt="Maison en pierre et son jardin" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Propriétés d'exception</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Valoriser chaque bien et attirer les bons acquéreurs.</div></div>
-<div data-rv="2" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/treille.jpg" loading="lazy" decoding="async" data-img="treille" alt="Table dressée sous une treille" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Hôtels et restaurants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Remplir la salle en semaine comme le samedi.</div></div>
-<div data-rv="3" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/immeubles-verre.jpg" loading="lazy" decoding="async" data-img="immeubles" alt="Immeubles de bureaux en verre, vus du sol" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">PME et indépendants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Gagner du temps et des clients, sans tout changer.</div></div>
+<div data-rv="1" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/propriete.webp" loading="lazy" decoding="async" data-img="propriete" alt="Maison en pierre et son jardin" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Propriétés d'exception</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Valoriser chaque bien et attirer les bons acquéreurs.</div></div>
+<div data-rv="2" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/treille.webp" loading="lazy" decoding="async" data-img="treille" alt="Table dressée sous une treille" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">Hôtels et restaurants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Remplir la salle en semaine comme le samedi.</div></div>
+<div data-rv="3" style="display: flex; flex-direction: column; gap: 18px"><div class="zoom" style="border-radius: 24px; aspect-ratio: 3 / 4"><img src="/public/photos/v2/immeubles-verre.webp" loading="lazy" decoding="async" data-img="immeubles" alt="Immeubles de bureaux en verre, vus du sol" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div style="font-size: 24px; font-weight: 500">PME et indépendants</div><div style="font-size: 16px; line-height: 1.55; color: #3F5B5F; font-weight: 300">Gagner du temps et des clients, sans tout changer.</div></div>
 </div>
 </div>
 </section>
@@ -425,15 +431,15 @@ section[data-sec="man"]>div{height:100svh!important}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,28px)">
       <a href="/etudes-de-cas/domaine-de-l-arche.html" data-reveal="up" class="cas-link" style="display:flex;flex-direction:column;gap:20px;color:#13292b">
-        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img src="/public/photos/etudes-de-cas/Domainedelarche.png" alt="Domaine de l'Arche" style="width:100%;height:auto;display:block"></div>
+        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img loading="lazy" decoding="async" src="/public/photos/etudes-de-cas/Domainedelarche.webp" alt="Domaine de l'Arche" style="width:100%;height:auto;display:block"></div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#33676d">Châteaux &amp; Domaines</span><span style="font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em">Domaine de l'Arche</span></div><span style="font-size:14px;font-weight:500;white-space:nowrap">Lire →</span></div>
       </a>
       <a href="/etudes-de-cas/auberge-de-layotte.html" data-reveal="up" data-delay="120" class="cas-link" style="display:flex;flex-direction:column;gap:20px;color:#13292b">
-        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img src="/public/photos/etudes-de-cas/Aubergedelayotte.png" alt="Auberge de Layotte" style="width:100%;height:auto;display:block"></div>
+        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img loading="lazy" decoding="async" src="/public/photos/etudes-de-cas/Aubergedelayotte.webp" alt="Auberge de Layotte" style="width:100%;height:auto;display:block"></div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#33676d">Hôtellerie &amp; Restaurants</span><span style="font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em">Auberge de Layotte</span></div><span style="font-size:14px;font-weight:500;white-space:nowrap">Lire →</span></div>
       </a>
       <a href="https://bnfconsult.github.io/Maison-Valmonte/" target="_blank" rel="noopener" data-reveal="up" data-delay="240" class="cas-link" style="display:flex;flex-direction:column;gap:20px;color:#13292b">
-        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#000;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img src="/public/photos/etudes-de-cas/MaisonValmonte.png" alt="Maison Valmonte" style="width:100%;height:auto;display:block"></div>
+        <div class="cas-img" style="border-radius:20px;overflow:hidden;background:#000;box-shadow:0 1px 0 rgba(19,41,43,.06), 0 24px 48px -24px rgba(19,41,43,.25);transition:transform .8s cubic-bezier(.16,1,.3,1), box-shadow .8s"><img loading="lazy" decoding="async" src="/public/photos/etudes-de-cas/MaisonValmonte.webp" alt="Maison Valmonte" style="width:100%;height:auto;display:block"></div>
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#33676d">Étude de cas</span><span style="font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em">Maison Valmonte</span></div><span style="font-size:14px;font-weight:500;white-space:nowrap">Lire →</span></div>
       </a>
     </div>
@@ -467,7 +473,7 @@ section[data-sec="man"]>div{height:100svh!important}
 <!-- TARIFS -->
 <section id="experts" data-v="accueil" style="position:relative;overflow:hidden;background:#0d1d1f;color:#fff;padding:clamp(120px,20vh,220px) clamp(20px,4vw,56px)">
   <div style="position:absolute;inset:0;overflow:hidden">
-    <img data-speed="-0.18" src="/public/photos/best-3.jpg" alt="" style="position:absolute;left:0;top:-20%;width:100%;height:140%;object-fit:cover;opacity:.32;will-change:transform">
+    <img loading="lazy" decoding="async" data-speed="-0.18" src="/public/photos/best-3.webp" alt="" style="position:absolute;left:0;top:-20%;width:100%;height:140%;object-fit:cover;opacity:.32;will-change:transform">
   </div>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0d1d1f 0%,rgba(13,29,31,.55) 35%,rgba(13,29,31,.7) 70%,#0d1d1f 100%)"></div>
   <div style="position:relative;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(64px,10vh,120px)">
@@ -591,11 +597,11 @@ section[data-sec="man"]>div{height:100svh!important}
 </section>
 
 <!-- FOOTER -->
-<footer style="background: #0E2C30; color: #C5E2E4; position: relative; z-index: 2">
+<footer class="pied" style="background: #0E2C30; color: #C5E2E4; position: relative; z-index: 2">
 <div style="max-width: 1280px; margin: 0 auto; padding: 60px 32px 40px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px">
 <img src="/public/photos/v2/logo-blanc.png" data-img="logo-blanc" alt="BNFConsulting" style="height: 56px; width: auto">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 15px">
+<div class="pied-liens" style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 15px">
 <a href="#services" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Services</a>
 <a href="#reference" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Référence</a>
 <a href="#mois" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">Accompagnement</a>
@@ -621,7 +627,9 @@ section[data-sec="man"]>div{height:100svh!important}
     t.style.transition='opacity 1s '+ease+' '+d+'ms, transform 1.4s '+ease+' '+d+'ms';
     if(m)t.style.transform='translateY(110%)';else{t.style.opacity='0';t.style.transform='translateY(40px)';}io.observe(el);});
   var sp=matchMedia('(max-width:960px)').matches?[]:[].slice.call(document.querySelectorAll('[data-speed]'));
-  (function tick(){requestAnimationFrame(tick);var vh=innerHeight;sp.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;el.style.transform='translate3d(0,'+((r.top+r.height/2-vh/2)*(+el.dataset.speed))+'px,0)';});})();
+  if(!sp.length)return;var at=0;
+  function bouge(){at=0;var vh=innerHeight,r=sp.map(function(el){return el.parentElement.getBoundingClientRect()});sp.forEach(function(el,i){if(r[i].bottom<0||r[i].top>vh)return;el.style.transform='translate3d(0,'+((r[i].top+r[i].height/2-vh/2)*(+el.dataset.speed))+'px,0)';});}
+  addEventListener('scroll',function(){if(!at){at=1;requestAnimationFrame(bouge)}},{passive:true});addEventListener('resize',bouge);bouge();
 })();
 </script>
 
@@ -642,23 +650,29 @@ var ee=ED.map(function(d){var e=document.createElement('div');e.style.cssText='b
 function q(s){return document.querySelector('[data-sec="'+s+'"]');}
 function cl(v){return Math.max(0,Math.min(1,v));}
 var pgbar=document.getElementById('pgbar'),ml=document.getElementById('moisLine'),ma=document.getElementById('moisArrow'),bi=document.getElementById('banImg'),sr=document.getElementById('stripRow');
+var petit=matchMedia('(max-width:960px)'),sec={man:q('man'),mois:q('mois'),strip:q('strip')},course=0,nMots=-1,nEtapes=-1;
+function taille(){course=Math.max(0,sr.scrollWidth-window.innerWidth);mesure();}
 function mesure(){
-var vh=window.innerHeight||900,r;
-r=root.getBoundingClientRect();pgbar.style.width=(cl(-r.top/Math.max(1,r.height-vh))*100).toFixed(1)+'%';
-r=q('man').getBoundingClientRect();var man=cl(-r.top/Math.max(1,r.height-vh))*1.25;
-mw.forEach(function(s,i){s.style.color=man>i/phrase.length?(i>=10?'#2F6F75':'#12383D'):'#D3E2E3';});
-r=q('mois').getBoundingClientRect();var mo=cl((vh*0.75-r.top)/Math.max(1,r.height*0.8));
+// Toutes les lectures d'abord, les ecritures ensuite : le navigateur ne recalcule la page qu'une fois.
+var vh=window.innerHeight||900,R=root.getBoundingClientRect(),m=sec.man.getBoundingClientRect(),o=sec.mois.getBoundingClientRect(),b=sec.strip.getBoundingClientRect();
+pgbar.style.width=(cl(-R.top/Math.max(1,R.height-vh))*100).toFixed(1)+'%';
+if(!m.height)return;
+var man=petit.matches?cl((vh*.82-m.top)/(vh*.62)):cl(-m.top/Math.max(1,m.height-vh))*1.25;
+var n=Math.min(phrase.length,Math.ceil(man*phrase.length));
+if(n!==nMots){nMots=n;mw.forEach(function(s,i){s.style.color=i<n?(i>=10?'#2F6F75':'#12383D'):'#D3E2E3';});}
+if(o.top<vh&&o.bottom>0||nEtapes<0){
+var mo=cl((vh*0.75-o.top)/Math.max(1,o.height*0.8)),k=ee.filter(function(e,i){return mo>(i+0.35)/4;}).length;
 ml.style.width=(mo*100).toFixed(1)+'%';ma.style.left=(mo*100).toFixed(1)+'%';
-ee.forEach(function(e,i){var on=mo>(i+0.35)/4;e.style.background=on?'#12383D':'#FFFFFF';e.style.color=on?'#FFFFFF':'#12383D';e.children[0].style.color=on?'#9FD3D6':'#2F6F75';e.style.transform=on?'translateY(-8px)':'none';});
-r=q('strip').getBoundingClientRect();var s=cl((vh-r.top)/(vh+r.height));
-sr.style.transform='translateX('+(12-s*62).toFixed(1)+'vw)';
+if(k!==nEtapes){nEtapes=k;ee.forEach(function(e,i){var on=i<k;e.style.background=on?'#12383D':'#FFFFFF';e.style.color=on?'#FFFFFF':'#12383D';e.children[0].style.color=on?'#9FD3D6':'#2F6F75';e.style.transform=on?'translateY(-8px)':'none';});}
+}
+if(b.top<vh&&b.bottom>0){var s=cl(((vh-b.top)/(vh+b.height)-.2)/.58);sr.style.transform='translate3d('+(-s*course).toFixed(1)+'px,0,0)';}
 }
 var raf=0;function on(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;mesure();});}
-window.addEventListener('scroll',on,true);window.addEventListener('resize',on);
+window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',taille);
 var rv=document.querySelectorAll('[data-rv]');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.15});rv.forEach(function(el){io.observe(el);});}
 else{rv.forEach(function(el){el.classList.add('in');});}
-mesure();
+taille();
 })();
 </script>
 <script>
@@ -668,6 +682,6 @@ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(u);}},{p
 </script>
 <script>(function(){var H=document.querySelector('header'),B=H&&H.querySelector('.mn-h');if(!B)return;function set(o){H.classList.toggle('open',o);B.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';document.documentElement.classList.toggle('menu-open',o)}B.addEventListener('click',function(e){e.stopPropagation();set(!H.classList.contains('open'))});H.querySelectorAll('.mnav a').forEach(function(a){a.addEventListener('click',function(){set(false)})});document.addEventListener('click',function(e){if(!H.contains(e.target))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:1061px)').addEventListener('change',function(){set(false)})})();</script>
 <nav class="onglets" aria-label="Accès rapide"><a href="/" data-onglet="accueil" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="#services" data-onglet="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>Services</a><a href="/expertises/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.3a3.4 3.4 0 0 1 0 6.4M17.5 14.9c2.1.7 3.5 2.5 3.5 5.1"/></svg>Experts</a><a href="#contact" data-onglet="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5z"/></svg>Contact</a></nav>
-<script src="/public/onglets/onglets.js?v=3" defer></script>
+<script src="/public/onglets/onglets.js?v=4" defer></script>
 </body>
 </html>

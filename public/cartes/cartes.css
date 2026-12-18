@@ -72,7 +72,7 @@
 .dc .hero p,.dc .intro p,.dc .end p{color:#e6edf2;max-width:56ch;margin-top:27px;font-size:clamp(1.1rem,1.44vw,1.5rem);line-height:1.5}
 .dc .hero p{max-width:29em}
 .dc .actions{gap:32px;margin-top:36px;flex-wrap:wrap}
-.dc .watch{gap:12px;color:white}
+.dc .watch{gap:12px;color:white;text-decoration:none}
 .dc .watch span,.dc .scroll span{display:grid;place-items:center;border:1px solid #ffffff9e;width:45px;height:45px;border-radius:100%}
 .dc .watch span svg{width:17px}
 .dc .watch small{font-size:.8rem;color:#d4dfe8;letter-spacing:.03em;font-variant-numeric:tabular-nums}
@@ -86,12 +86,6 @@
 .dc .frames button:first-child img{filter:brightness(1.65)}
 .dc .frames button[aria-pressed=true]{border-color:#fff;opacity:1}
 .dc .frames button:hover{opacity:1;transform:translateY(-3px)}
-.dc dialog{background:#07101b;border:0;color:white;padding:0;width:min(1000px,93vw);overflow:visible}
-.dc dialog::backdrop{background:#010a15ea}
-.dc dialog button{position:absolute;right:0;top:-46px;width:42px;height:42px}
-.dc dialog video{width:100%;max-height:73svh;background:black}
-.dc dialog p{font-size:.92rem;color:#d0dce5;padding:16px}
-body:has(dialog[open]){overflow:hidden}
 .dc .work p,.dc .end p,.dc footer p{color:#c6d1db}
 .dc .textlink,.dc .prose a{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .dc .work .textlink:hover,.dc .end .textlink:hover{color:var(--blue)}
@@ -144,7 +138,6 @@ body:has(dialog[open]){overflow:hidden}
 .dc .scroll{font-size:.65rem}
 .dc .actions{gap:22px}
 .dc .split{gap:22px}
-.dc dialog p{font-size:.83rem}
 }
 @media(max-width:380px){.dc .hero h1{font-size:13vw}
 .dc .hero .eyebrow{font-size:.61rem}
@@ -199,7 +192,6 @@ body:has(dialog[open]){overflow:hidden}
 .dc nav>a{position:relative}
 .dc nav>a:after{content:'';position:absolute;inset:auto 0 -7px;height:1px;background:var(--blue);transform:scaleX(0);transition:transform .4s var(--ease);transform-origin:left}
 .dc nav>a:hover:after,.dc nav>a:focus-visible:after{transform:scaleX(1)}
-.dc dialog[open]{border-radius:10px}
 .dc .end{position:relative;overflow:hidden;isolation:isolate}
 .dc .end:after{content:'';position:absolute;z-index:-1;border-radius:50%;width:49vw;aspect-ratio:1;border:2px solid #79eaff;top:24%;left:57%;box-shadow:0 0 7px white,inset 0 0 20px #00bfff,0 0 30px #009dff,0 0 100px #007bff;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.dc .hero .line>span{animation:dc-roll 1.15s var(--ease) both}
@@ -215,8 +207,6 @@ body:has(dialog[open]){overflow:hidden}
 .dc .watch span:before{animation:dc-ping 3.2s 1s ease-out infinite}
 .dc .scroll svg{animation:dc-drift 2.4s ease-in-out infinite}
 .dc .navmenu[open]>div,.dc .method details[open] p,.dc #quiz h2,.dc #quiz .choices,.dc #quiz p,.dc #quiz .actions{animation:dc-lift .55s var(--ease) both}
-.dc dialog[open]{animation:dc-open-film .58s var(--ease) both}
-.dc dialog[open]::backdrop{animation:dc-dim .4s ease both}
 .dc .end:after{animation:dc-breathe 5s ease-in-out infinite alternate}
 .dc .await-view{opacity:0;transform:translateY(34px)}
 .dc .await-view:focus-within{opacity:1;transform:none}
@@ -231,7 +221,6 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes dc-draw-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dc-breathe{from{transform:scale(.94);opacity:.5}to{transform:scale(1.09);opacity:1}}
 @keyframes dc-dim{from{opacity:0}to{opacity:1}}
-@keyframes dc-open-film{from{opacity:0;transform:translateY(7%) scale(.78);clip-path:inset(35% 20% round 4rem)}to{opacity:1;transform:none;clip-path:inset(-50px 0 0 round 0)}}
 @keyframes dc-depart{to{opacity:.1;transform:scale(.97)}}
 @keyframes dc-arrive{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(min-width:961px){.dc .hero .frames{margin-right:5px}
@@ -289,7 +278,6 @@ body:has(dialog[open]){overflow:hidden}
 header.en-bar,[data-sec="root"]>header{display:none!important}
 .dc#top{position:relative}
 .dc .motionSwitch{position:absolute;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:calc(var(--tabs,0px) + 16px);width:38px;height:38px;backdrop-filter:none;-webkit-backdrop-filter:none}
-section[data-sec="man"]>div,[data-sticky]>div{height:100svh!important;box-sizing:border-box;padding-top:64px;padding-bottom:var(--tabs,0px)}
 }
 @media(max-width:680px){
 .dc .hero{min-height:max(600px,100svh);align-items:end}

@@ -146,14 +146,6 @@ window.bnfAtmosphere = function(canvas) {
     if(nav.classList.contains('open')){closeNav();toggle.focus()}
   })
   matchMedia('(max-width:960px)').addEventListener('change',closeNav)
-  const film=$('#film')
-  if(film){
-    const player=film.querySelector('video')
-    $('[data-film]').onclick=()=>{film.showModal();player.play().catch(()=>{})}
-    film.querySelector('button').onclick=()=>film.close()
-    film.onclick=e=>{if(e.target===film)film.close()}
-    film.onclose=()=>{player.pause();player.currentTime=0}
-  }
 })()
 
 ;
@@ -162,7 +154,7 @@ window.bnfAtmosphere = function(canvas) {
   const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
   const html=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const compact=matchMedia('(max-width:960px)')
-  const pause=one('.motionSwitch'),hero=one('.hero'),film=one('#film')
+  const pause=one('.motionSwitch'),hero=one('.hero')
   const en=html.lang.startsWith('en')
   const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n))
   const progress=null,scenes=all('.landscape')
@@ -171,7 +163,7 @@ window.bnfAtmosphere = function(canvas) {
   let manual=false,stopped=reduce.matches,heroVisible=true,scene=0
   let frame=0,last=0,elapsed=0,x=0,y=0,tx=0,ty=0,parallax=0,scheduled=false
   const atmosphere=hero&&window.bnfAtmosphere?.(one('.corona'))
-  const isStill=()=>stopped||document.hidden||film?.open
+  const isStill=()=>stopped||document.hidden
   // Only decorative clips are managed here. A visitor's film controls always take priority.
   function syncVideo(v) {
     const eligible=!isStill()&&visible.has(v)&&v.getClientRects().length&&v.closest(".current")
@@ -224,8 +216,6 @@ window.bnfAtmosphere = function(canvas) {
       }
     },{passive:true})
     hero.addEventListener('pointerleave',()=>{tx=ty=0})
-    const updateFilm=()=>{syncAll();animateIfNeeded()}
-    new MutationObserver(updateFilm).observe(film,{attributes:true,attributeFilter:['open']})
     const choose=i=>{
       if(i===scene)return
       scene=i

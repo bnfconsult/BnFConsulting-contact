@@ -72,10 +72,12 @@ html[data-vue="contact"] [data-v]:not([data-v~="contact"]){display:none!importan
 /* encart web app : le telephone et sa notification, comme sur l'accueil */
 .encart{overflow:hidden;background:linear-gradient(#dff3f7,#fff 46%)}
 .encart .nv-stage{display:flex;justify-content:center;padding:46px 0 12px}
-.encart .nv-ph{width:min(58vw,250px)}
-.encart .nv-notif{width:min(310px,82vw)}
+.encart .nv-stage{--p:0}.encart .nv-stage.vu{--p:1}
+.encart .nv-ph{width:min(58vw,250px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.encart .nv-notif{width:min(310px,82vw);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .7s cubic-bezier(.2,.8,.2,1) .45s,opacity .5s .45s}
 .encart .nv-ph b,.encart .nv-notif b{font-size:inherit;letter-spacing:0;line-height:inherit;display:inline}
 .encart .nv-ft b{display:block}
+.encart .nv-notif small{margin:0 0 2px;font-size:12px;white-space:nowrap}
 /* autres prestations */
 .autres{margin-top:44px;scroll-margin-top:64px}
 .autres h2{font-size:clamp(27px,7.4vw,36px)}

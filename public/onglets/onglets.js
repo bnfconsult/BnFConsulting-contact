@@ -19,7 +19,6 @@
       if(el&&el.getClientRects().length&&id!=='top')y=el.getBoundingClientRect().top+scrollY-64;
       scrollTo({top:y,behavior:'instant'});
       if(avant!==vue)dispatchEvent(new Event('resize'));
-      avance();
       plein();
     };
     document.addEventListener('click',function(e){
@@ -32,25 +31,19 @@
       aller(u.hash,a.dataset.ouvre);
     });
     addEventListener('popstate',function(){if(petit.matches)aller(location.hash)});
-    // Telephones : ils s'ouvrent en eventail au fil du defilement.
-    var calme=matchMedia('(prefers-reduced-motion: reduce)').matches,att=0;
-    var scenes=[].slice.call(document.querySelectorAll('.scene')),note=document.querySelector('.encart .nv-stage');
-    var avance=function(){att=0;if(!petit.matches||html.dataset.vue!=='services')return;
-      scenes.forEach(function(s,i){var r=s.getBoundingClientRect();if(!r.height)return;
-        var pin=r.height-s.firstElementChild.offsetHeight,avant=i?innerHeight*.45:(s.offsetTop-64),p=calme?1:(avant+64-r.top)/(avant+pin*.75);
-        s.style.setProperty('--p',Math.min(1,Math.max(0,p)).toFixed(3))});
-      if(note){var n=note.getBoundingClientRect();note.style.setProperty('--p',calme?1:Math.min(1,Math.max(0,(innerHeight-n.top)/(innerHeight*.8))).toFixed(3))}
-    };
-    addEventListener('scroll',function(){if(!att){att=1;requestAnimationFrame(avance)}},{passive:true});addEventListener('resize',avance);
-    document.querySelectorAll('.tel [data-pl]').forEach(function(p){
-      var sl=[].slice.call(p.querySelectorAll('.sl')),i=-1,t=0,vu=false;
-      function montre(el){p.querySelectorAll('.on').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}
-      function suite(){i=(i+1)%sl.length;montre(sl[i]);clearTimeout(t);t=vu?setTimeout(suite,2800):0}
-      if(calme){suite();return}
-      new IntersectionObserver(function(es){es.forEach(function(e){vu=e.isIntersecting;clearTimeout(t);t=0;if(!vu)return;if(i<0){montre(p.querySelector('.in'));t=setTimeout(suite,2200)}else t=setTimeout(suite,1200)})},{threshold:.35}).observe(p);
+    // Telephones et notification : une seule ouverture, a l'arrivee dans l'ecran.
+    var entree=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');entree.unobserve(e.target)}})},{threshold:.25});
+    document.querySelectorAll('.scene,.fe,.encart .nv-stage').forEach(function(s){entree.observe(s)});
+    // Frame Events : les ecrans glissent tant que le telephone est visible.
+    document.querySelectorAll('.fe').forEach(function(f){
+      var pas=[].slice.call(f.querySelectorAll('.fe-pas button')),i=0,t=0;
+      var va=function(n){i=n;f.style.setProperty('--i',n);pas.forEach(function(b,j){b.setAttribute('aria-pressed',j===n)})};
+      var joue=function(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){va((i+1)%pas.length)},2800)};
+      pas.forEach(function(b,j){b.addEventListener('click',function(){va(j);joue()})});
+      new IntersectionObserver(function(es){es[es.length-1].isIntersecting?joue():clearInterval(t)},{threshold:.3}).observe(f);
     });
     segs.forEach(function(b,i){
-      b.addEventListener('click',function(){seg(b.dataset.seg);scrollTo({top:0,behavior:'instant'});avance();history.replaceState(null,'',b.dataset.seg==='app'?'#nouveau-app':'#services')});
+      b.addEventListener('click',function(){seg(b.dataset.seg);scrollTo({top:0,behavior:'instant'});history.replaceState(null,'',b.dataset.seg==='app'?'#nouveau-app':'#services')});
       b.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var n=segs[1-i];n.click();n.focus()}});
     });
     if(petit.matches&&location.hash){aller(location.hash);addEventListener('load',function(){if(scrollY<5||html.dataset.vue!=='accueil')aller(location.hash)})}
