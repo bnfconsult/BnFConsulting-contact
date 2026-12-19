@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.getElementById('nav');
 
     const handleNavScroll = () => {
+        if (!nav) return;
         if (window.scrollY > 60) {
             nav.classList.add('scrolled');
         } else {
@@ -86,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
+    if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
         navLinks.classList.toggle('open');
         navToggle.classList.toggle('active');
@@ -98,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navToggle.classList.remove('active');
         });
     });
+    }
 
     // --- Pillar hover → open and stay open ---
     const pillarCards = document.querySelectorAll('.pillar-card');
@@ -629,7 +632,8 @@ document.addEventListener('DOMContentLoaded', () => {
             addBubble(bnfT('Laissez vos coordonnées, nous vous recontactons sous 24h.'));
             var form = document.createElement('form');
             form.className = 'cb-form';
-            form.innerHTML = '<input type="text" name="name" placeholder="' + bnfT('Votre nom') + '" required>' +
+            form.innerHTML = '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
+                '<input type="text" name="name" placeholder="' + bnfT('Votre nom') + '" required>' +
                 '<input type="email" name="email" placeholder="' + bnfT('Votre email') + '" required>' +
                 '<input type="tel" name="phone" placeholder="' + bnfT('Téléphone') + '">' +
                 '<textarea name="message" rows="2" placeholder="' + bnfT('Votre besoin en quelques mots…') + '"></textarea>' +

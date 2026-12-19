@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SS92XFM5CQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SS92XFM5CQ');</script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre app sur mesure pour votre commerce · BNFConsulting</title>
 <meta name="description" content="Votre site internet, en mieux : une web app à votre nom pour votre restaurant, commerce ou lieu, qui s'ouvre d'un lien ou d'un QR code. Réservations, demandes, espace pour tout modifier. À partir de 1 490 € HT ou 149 € HT par mois. Partout en France.">
@@ -430,7 +432,7 @@ footer.sf{background:#0E2C30;color:#C5E2E4;font-size:14px;padding:56px max(5vw,1
 <section class="band ct" id="contact"><div class="wrap">
 <h2 class="rv">Et si vos clients vous avaient toujours sous la main ?</h2>
 <p class="rv" style="--d:.1s">Laissez votre numéro. On vous rappelle sous 24 h avec une maquette de votre app, offerte.</p>
-<form id="f" class="rv" style="--d:.2s" action="https://formspree.io/f/mbdaboon" method="POST"><input type="hidden" name="_subject" value="Demande Votre app (site)"><input type="hidden" name="offre" value="Votre app"><input id="n" name="commerce" autocomplete="organization" placeholder="Nom du commerce" required aria-label="Nom du commerce"><input id="t" name="telephone" autocomplete="tel" type="tel" placeholder="Téléphone" required aria-label="Téléphone"><select name="type" aria-label="Type de commerce"><option>Restaurant, bar</option><option>Commerce, boutique</option><option>Artisan</option><option>Lieu, événements</option><option>Mairie, tourisme</option></select><button class="btn" type="submit">Être rappelé</button></form>
+<form id="f" class="rv" style="--d:.2s" action="https://formspree.io/f/mbdaboon" method="POST"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><input type="hidden" name="_subject" value="Demande Votre app (site)"><input type="hidden" name="offre" value="Votre app"><input id="n" name="commerce" autocomplete="organization" placeholder="Nom du commerce" required aria-label="Nom du commerce"><input id="t" name="telephone" autocomplete="tel" type="tel" placeholder="Téléphone" required aria-label="Téléphone"><select name="type" aria-label="Type de commerce"><option>Restaurant, bar</option><option>Commerce, boutique</option><option>Artisan</option><option>Lieu, événements</option><option>Mairie, tourisme</option></select><button class="btn" type="submit">Être rappelé</button></form>
 <div id="ok" aria-live="polite"></div>
 </div></section>
 <footer class="sf"><div class="wrap">

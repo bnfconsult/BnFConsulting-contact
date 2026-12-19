@@ -564,7 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
             addBubble('Leave your details and we\'ll get back to you within 24h.');
             var form = document.createElement('form');
             form.className = 'cb-form';
-            form.innerHTML = '<input type="text" name="name" placeholder="Your name" required>' +
+            form.innerHTML = '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
+                '<input type="text" name="name" placeholder="Your name" required>' +
                 '<input type="email" name="email" placeholder="Your email" required>' +
                 '<input type="tel" name="phone" placeholder="Phone">' +
                 '<textarea name="message" rows="2" placeholder="Your need in a few words…"></textarea>' +

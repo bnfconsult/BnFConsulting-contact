@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SS92XFM5CQ"></script>
     <script>
@@ -9,10 +12,7 @@
       gtag('js', new Date());
       gtag('config', 'G-SS92XFM5CQ');
     </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Imagery — Photo, video, drone & FPV | BNFConsulting</title>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -1942,7 +1942,7 @@ footer div:has(>a[aria-label]){flex-wrap:wrap}
                     <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" class="btn btn-primary btn-large">Book a call — 30 min</a>
                 </div>
                 <p style="text-align:center; color:rgba(255,255,255,0.35); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:clamp(22px,3vw,30px);">or leave us a message</p>
-            <form action="https://formspree.io/f/mbdaboon" method="POST" class="recall-form" id="recallForm">
+            <form action="https://formspree.io/f/mbdaboon" method="POST" class="recall-form" id="recallForm"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                 <div class="form-group">
                     <label for="recall-name">Full name</label>
                     <input type="text" id="recall-name" name="name" required placeholder="John Smith">
@@ -2053,7 +2053,7 @@ footer div:has(>a[aria-label]){flex-wrap:wrap}
     </div>
 
     <!-- BOUTON TÉLÉPHONE / RDV -->
-    <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" class="phone-fab" aria-label="Book a call">
+    <a href="https://calendar.app.google/owbWjVDz11BNwd2V6" target="_blank" rel="noopener" class="phone-fab" aria-label="Book a call">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1.03 1.03 0 011.05-.24c1.12.37 2.33.57 3.54.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.21.2 2.42.57 3.54.11.35.03.74-.24 1.05l-2.21 2.2z"/></svg>
     </a>
 
@@ -2109,7 +2109,7 @@ footer div:has(>a[aria-label]){flex-wrap:wrap}
         els.forEach(function(el){ obs.observe(el); });
     })();
     </script>
-    <script src="/src/assets/js/main.js?v=20260916b"></script>
+    <script src="/src/assets/js/main.js?v=securite2"></script>
 
     <!-- STICKY MOBILE CONTACT BAR -->
     <style>
