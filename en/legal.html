@@ -4,14 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SS92XFM5CQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-SS92XFM5CQ');
-    </script>
+    <script src="/public/cookies.js?v=1" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legal notice — BNFConsulting</title>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -97,7 +90,7 @@ footer div:has(>a[aria-label]){flex-wrap:wrap}
         <div class="legal-section">
             <p class="section-label" style="text-align:center;">Legal information</p>
             <h1 style="font-family:Georgia,serif; font-size:clamp(2rem,4vw,3rem); color:#fff; text-align:center; margin-bottom:16px;">Legal <span style="color:#549ba2;">notice</span></h1>
-            <p style="text-align:center; max-width:600px; margin:0 auto 48px; color:rgba(255,255,255,0.5); font-size:0.9rem;">Last updated: March 2026</p>
+            <p style="text-align:center; max-width:600px; margin:0 auto 48px; color:rgba(255,255,255,0.5); font-size:0.9rem;">Last updated: December 2026</p>
 
             <!-- ÉDITEUR -->
             <h2>1. Website <span class="accent">publisher</span></h2>
@@ -163,8 +156,9 @@ footer div:has(>a[aria-label]){flex-wrap:wrap}
             <p>To exercise these rights, contact us via the contact form available on the website.</p>
 
             <!-- COOKIES -->
-            <h2>6. <span class="accent">Cookies</span></h2>
-            <p>This website uses Google Analytics (via gtag.js) to measure its audience. This service places cookies that allow website traffic to be analysed anonymously. You can disable these cookies in your browser settings.</p>
+            <h2 id="cookies">6. <span class="accent">Cookies</span></h2>
+            <p>With your consent, this website uses Google Analytics to measure visits. Google Analytics loads and stores nothing until you accept. Its cookies (<em>_ga</em>) are set by Google and last up to 2 years.</p>
+            <p>Your choice is kept in your browser for 6 months. You can change it at any time with the “Manage cookies” link at the bottom of each page. Declining does not affect your visit.</p>
             <p>No advertising or commercial tracking cookies are used on this website.</p>
         </div>
     </section>
